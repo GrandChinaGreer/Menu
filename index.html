@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Grand China" />
-  <title>Grand China · Greer 电子菜单</title>
+  <title>Grand China · Greer Menu</title>
   <style>
     :root {
       --bg: #F6F3EE;
@@ -51,7 +51,7 @@
 
     /* Left Sidebar */
     .sidebar {
-      width: 248px;
+      width: 256px;
       flex-shrink: 0;
       background: var(--sidebar-bg);
       color: var(--sidebar-text);
@@ -75,7 +75,7 @@
 
     .brand-en {
       font-size: 11px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold);
       margin-top: 4px;
@@ -130,6 +130,7 @@
       opacity: 0.78;
       display: block;
       margin-top: 2px;
+      line-height: 1.3;
     }
 
     .nav-badge {
@@ -224,6 +225,7 @@
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .lang-btn.active {
@@ -243,6 +245,7 @@
       align-items: center;
       gap: 6px;
       transition: transform 0.1s, background 0.15s;
+      white-space: nowrap;
     }
 
     .btn:active { transform: scale(0.97); }
@@ -274,6 +277,7 @@
       align-items: baseline;
       justify-content: space-between;
       margin-bottom: 6px;
+      gap: 12px;
     }
 
     .section-title {
@@ -284,6 +288,7 @@
     .section-count {
       font-size: 13px;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .section-note {
@@ -295,6 +300,7 @@
       border-radius: 10px;
       margin-bottom: 16px;
       display: none;
+      line-height: 1.5;
     }
 
     .section-note.show {
@@ -303,7 +309,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 18px;
       margin-top: 12px;
     }
@@ -337,18 +343,6 @@
       display: block;
     }
 
-    .photo-count-pill {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(20, 18, 16, 0.72);
-      color: #FFF;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      backdrop-filter: blur(4px);
-    }
-
     .spicy-pill {
       position: absolute;
       left: 10px;
@@ -368,19 +362,26 @@
       flex: 1;
     }
 
-    .card-title-cn {
+    .card-title-main {
       font-size: 17px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.3;
     }
 
-    .card-title-en {
+    .card-title-sub {
       font-size: 13px;
       color: var(--text-muted);
       margin-top: 3px;
       font-weight: 500;
-      line-height: 1.3;
+      line-height: 1.35;
+    }
+
+    .card-title-third {
+      font-size: 12px;
+      color: #8A8177;
+      margin-top: 2px;
+      line-height: 1.35;
     }
 
     .card-desc {
@@ -455,7 +456,7 @@
       background: var(--surface);
       border-radius: 22px;
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       max-height: 90vh;
       overflow: hidden;
       display: grid;
@@ -504,43 +505,37 @@
       max-height: 460px;
     }
 
-    .detail-thumbs {
+    .detail-photo-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
       background: #1F1C19;
-      overflow-x: auto;
+      color: #D5CEC5;
+      font-size: 12px;
+      flex-wrap: wrap;
     }
 
-    .thumb {
-      width: 58px;
-      height: 44px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      cursor: pointer;
-      flex-shrink: 0;
-      opacity: 0.7;
+    .filename-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(255,255,255,0.08);
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #F2D29B;
+      word-break: break-all;
     }
-
-    .thumb.active { border-color: var(--gold); opacity: 1; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
     .add-photo-btn {
       flex-shrink: 0;
-      height: 44px;
-      padding: 0 12px;
-      border-radius: 8px;
-      border: 1px dashed rgba(255,255,255,0.45);
-      background: rgba(255,255,255,0.1);
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px dashed rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.08);
       color: #FFF;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
 
     .detail-info {
@@ -548,19 +543,26 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .detail-title-cn {
+    .detail-title-main {
       font-size: 24px;
       font-weight: 700;
       padding-right: 30px;
+      line-height: 1.25;
     }
 
-    .detail-title-en {
+    .detail-title-sub {
       font-size: 15px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
+    }
+
+    .detail-title-third {
+      font-size: 14px;
+      color: #8A8177;
+      margin-top: 2px;
     }
 
     .detail-price-box {
@@ -641,7 +643,7 @@
 
     .upload-preview {
       width: 100%;
-      height: 145px;
+      height: 135px;
       border: 2px dashed var(--border);
       border-radius: 12px;
       display: flex;
@@ -668,7 +670,7 @@
 
     .drawer {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background: var(--surface);
       height: 100%;
       display: flex;
@@ -740,6 +742,8 @@
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 200;
+      max-width: 90vw;
+      text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -784,7 +788,7 @@
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-cn">Grand China</div>
-        <div class="brand-en">Greer, SC · 电子菜单</div>
+        <div class="brand-en" id="brandSub">Greer, SC · Menu</div>
       </div>
       <nav class="nav-list" id="categoryNav"></nav>
       <div class="sidebar-footer">
@@ -797,23 +801,24 @@
       <header class="topbar">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="搜索菜品 / Search dishes..." />
+          <input type="text" id="searchInput" placeholder="Search / 搜索 / Buscar..." />
         </div>
         <div class="lang-switch" id="langSwitch">
-          <button class="lang-btn active" data-lang="both">中 / EN</button>
-          <button class="lang-btn" data-lang="zh">仅中文</button>
-          <button class="lang-btn" data-lang="en">English</button>
+          <button class="lang-btn active" data-lang="all">中/EN/ES</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="es">Español</button>
         </div>
-        <button class="btn btn-outline" id="openAddDishBtn">+ 添加菜品</button>
+        <button class="btn btn-outline" id="openAddDishBtn">+ Add</button>
         <button class="btn btn-primary" id="openCartBtn">
-          <span>已选</span>
+          <span id="cartBtnLabel">Order</span>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
       </header>
 
       <section class="content">
         <div class="section-header">
-          <h1 class="section-title" id="sectionTitle">鸡肉类 Chicken</h1>
+          <h1 class="section-title" id="sectionTitle">Chicken</h1>
           <span class="section-count" id="sectionCount"></span>
         </div>
         <div class="section-note" id="sectionNote"></div>
@@ -830,18 +835,22 @@
         <div class="detail-main-img-wrap">
           <img id="detailMainImg" class="detail-main-img" src="" alt="" />
         </div>
-        <div class="detail-thumbs" id="detailThumbs"></div>
+        <div class="detail-photo-bar">
+          <span class="filename-hint" id="filenameHint">images/左宗棠鸡.jpg</span>
+          <button class="add-photo-btn" id="localPhotoBtn">+ 本地临时图</button>
+        </div>
       </div>
       <div class="detail-info">
         <div>
-          <div class="detail-title-cn" id="detailTitleCn"></div>
-          <div class="detail-title-en" id="detailTitleEn"></div>
+          <div class="detail-title-main" id="detailTitleMain"></div>
+          <div class="detail-title-sub" id="detailTitleSub"></div>
+          <div class="detail-title-third" id="detailTitleThird"></div>
         </div>
         <div class="detail-price-box" id="detailPrice"></div>
         <div class="tag-row" id="detailTags"></div>
         <p class="detail-desc" id="detailDesc"></p>
         <div class="detail-actions">
-          <button class="btn btn-primary" id="addToCartDetailBtn">加入已选清单</button>
+          <button class="btn btn-primary" id="addToCartDetailBtn">Add to Order</button>
         </div>
       </div>
     </div>
@@ -853,11 +862,11 @@
   <div class="modal-backdrop" id="addDishBackdrop">
     <div class="form-modal">
       <button class="modal-close" id="closeAddDishBtn">×</button>
-      <h2 class="form-title">添加新菜品 / Add Dish</h2>
+      <h2 class="form-title" id="addDishTitle">添加新菜品 / Add Dish / Agregar Plato</h2>
       <form id="addDishForm">
         <div class="form-field">
-          <label>菜品实拍图 (点击从相册上传)</label>
-          <div class="upload-preview" id="newDishImgPreview">点击选择照片</div>
+          <label>菜品实拍图 / Photo (可选)</label>
+          <div class="upload-preview" id="newDishImgPreview">点击选择照片 / Tap to select photo</div>
           <input type="file" id="newDishImgInput" accept="image/*" style="display:none" />
         </div>
         <div class="form-grid">
@@ -866,50 +875,54 @@
             <input type="text" id="newNameCn" required placeholder="例如：核桃虾" />
           </div>
           <div class="form-field">
-            <label>英文菜名 *</label>
+            <label>English Name *</label>
             <input type="text" id="newNameEn" required placeholder="e.g. Walnut Shrimp" />
           </div>
         </div>
+        <div class="form-field">
+          <label>Nombre en Español</label>
+          <input type="text" id="newNameEs" placeholder="ej. Camarones con Nuez" />
+        </div>
         <div class="form-grid">
           <div class="form-field">
-            <label>菜品分类</label>
+            <label>分类 / Category</label>
             <select id="newCategory">
-              <option value="chicken">鸡肉类 Chicken</option>
-              <option value="beef">牛肉类 Beef</option>
-              <option value="pork">猪肉类 Pork</option>
-              <option value="seafood">海鲜类 Seafood</option>
-              <option value="specialties">厨师招牌菜 Happy Chef's Specialties</option>
-              <option value="teriyaki">铁板照烧类 Teriyaki</option>
-              <option value="combo">特价套餐 Combination Platter</option>
-              <option value="fried_rice">炒饭类 Fried Rice</option>
-              <option value="lo_mein">捞面 (软面) Lo Mein (Soft Noodles)</option>
-              <option value="chow_mein">炒面 (脆面) Chow Mein (Crispy Noodles)</option>
-              <option value="egg_foo_young">芙蓉蛋 Egg Foo Young</option>
-              <option value="vegetable">素菜类 Vegetable</option>
-              <option value="steamed">健康蒸菜 Steamed Vegetable Delights</option>
-              <option value="appetizers">头台小吃 Appetizers</option>
-              <option value="soup">汤类 Soup</option>
-              <option value="sides">配菜与酱料 Side Orders</option>
-              <option value="beverage">饮品 Beverage</option>
+              <option value="chicken">鸡肉类 / Chicken / Pollo</option>
+              <option value="beef">牛肉类 / Beef / Res</option>
+              <option value="pork">猪肉类 / Pork / Cerdo</option>
+              <option value="seafood">海鲜类 / Seafood / Mariscos</option>
+              <option value="specialties">厨师招牌菜 / Happy Chef's Specialties / Especialidades del Chef</option>
+              <option value="teriyaki">铁板照烧类 / Teriyaki / Teriyaki</option>
+              <option value="combo">特价套餐 / Combination Platter / Platos Combinados</option>
+              <option value="fried_rice">炒饭类 / Fried Rice / Arroz Frito</option>
+              <option value="lo_mein">捞面 (软面) / Lo Mein (Soft Noodles) / Lo Mein (Fideos Suaves)</option>
+              <option value="chow_mein">炒面 (脆面) / Chow Mein (Crispy Noodles) / Chow Mein (Fideos Crujientes)</option>
+              <option value="egg_foo_young">芙蓉蛋 / Egg Foo Young / Egg Foo Young (Tortilla China)</option>
+              <option value="vegetable">素菜类 / Vegetable / Vegetales</option>
+              <option value="steamed">健康蒸菜 / Steamed Vegetable Delights / Vegetales al Vapor</option>
+              <option value="appetizers">头台小吃 / Appetizers / Aperitivos</option>
+              <option value="soup">汤类 / Soup / Sopas</option>
+              <option value="sides">配菜与酱料 / Side Orders / Acompañamientos y Salsas</option>
+              <option value="beverage">饮品 / Beverage / Bebidas</option>
             </select>
           </div>
           <div class="form-field">
-            <label>价格 ($)</label>
+            <label>价格 / Price ($)</label>
             <input type="number" step="0.05" id="newPrice" value="12.95" required />
           </div>
         </div>
         <div class="form-field">
-          <label>辣度</label>
+          <label>辣度 / Spicy</label>
           <select id="newSpicy">
-            <option value="0">不辣 Mild</option>
-            <option value="1">辣 Spicy 🌶️</option>
+            <option value="0">不辣 / Mild / No Picante</option>
+            <option value="1">辣 / Spicy / Picante 🌶️</option>
           </select>
         </div>
         <div class="form-field">
-          <label>备注 / 简介</label>
-          <textarea id="newDesc" rows="2" placeholder="可选：份量、食材或酱汁说明..."></textarea>
+          <label>备注 / Description</label>
+          <textarea id="newDesc" rows="2" placeholder="Optional notes..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;">保存并添加到菜单</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;">保存 / Save / Guardar</button>
       </form>
     </div>
   </div>
@@ -918,19 +931,19 @@
   <div class="drawer-backdrop" id="cartBackdrop">
     <div class="drawer">
       <div class="drawer-header">
-        <span class="drawer-title">已选清单 / Selected</span>
-        <button class="btn btn-outline" id="closeCartBtn" style="padding:6px 12px;">关闭</button>
+        <span class="drawer-title" id="drawerTitle">Selected Items</span>
+        <button class="btn btn-outline" id="closeCartBtn" style="padding:6px 12px;">Close</button>
       </div>
       <div class="drawer-body" id="cartList"></div>
       <div class="drawer-footer">
         <div class="total-row">
-          <span style="font-weight:600;">参考总价 / Est. Total</span>
+          <span style="font-weight:600;" id="totalLabel">Est. Total</span>
           <span class="total-price" id="cartTotal">$0.00</span>
         </div>
-        <div class="drawer-note">请直接向服务员展示此清单核对点单</div>
+        <div class="drawer-note" id="drawerNote">Please show this list to your server.</div>
         <div style="display:flex;gap:10px;">
-          <button class="btn btn-outline" id="clearCartBtn" style="flex:1;justify-content:center;">清空</button>
-          <button class="btn btn-primary" id="confirmCartBtn" style="flex:2;justify-content:center;">完成选菜</button>
+          <button class="btn btn-outline" id="clearCartBtn" style="flex:1;justify-content:center;">Clear</button>
+          <button class="btn btn-primary" id="confirmCartBtn" style="flex:2;justify-content:center;">Done</button>
         </div>
       </div>
     </div>
@@ -944,8 +957,10 @@
     "id": "chicken",
     "cn": "鸡肉类",
     "en": "Chicken",
+    "es": "Pollo",
     "noteCn": "附炒饭（换捞面另加 $3）",
     "noteEn": "with Fried Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz frito (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#F3D5B5",
       "#E7BC91",
@@ -957,8 +972,10 @@
     "id": "beef",
     "cn": "牛肉类",
     "en": "Beef",
+    "es": "Res",
     "noteCn": "附炒饭（换捞面另加 $3）",
     "noteEn": "with Fried Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz frito (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#D8B8A0",
       "#9E6B4B",
@@ -970,8 +987,10 @@
     "id": "pork",
     "cn": "猪肉类",
     "en": "Pork",
+    "es": "Cerdo",
     "noteCn": "附炒饭（换捞面另加 $3）",
     "noteEn": "with Fried Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz frito (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#EFC3B8",
       "#C97B6B",
@@ -983,8 +1002,10 @@
     "id": "seafood",
     "cn": "海鲜类",
     "en": "Seafood",
+    "es": "Mariscos",
     "noteCn": "附炒饭（换捞面另加 $3）",
     "noteEn": "with Fried Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz frito (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#F6E2B3",
       "#E3BA78",
@@ -996,8 +1017,10 @@
     "id": "specialties",
     "cn": "厨师招牌菜",
     "en": "Happy Chef's Specialties",
+    "es": "Especialidades del Chef",
     "noteCn": "附炒饭（换捞面另加 $3）",
     "noteEn": "with Fried Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz frito (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#F2C6B4",
       "#D97B59",
@@ -1009,8 +1032,10 @@
     "id": "teriyaki",
     "cn": "铁板照烧类",
     "en": "Teriyaki",
+    "es": "Teriyaki",
     "noteCn": "附炒饭（换捞面另加 $3）",
     "noteEn": "with Fried Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz frito (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#E5C3A6",
       "#B6784B",
@@ -1022,8 +1047,10 @@
     "id": "combo",
     "cn": "特价套餐",
     "en": "Combination Platter",
+    "es": "Platos Combinados",
     "noteCn": "均附蛋卷、炸蟹角(1)、汤(蛋花/云吞/酸辣)及炒饭",
     "noteEn": "Served with Egg Roll, Crab Rangoon (1), Egg Drop / Wonton / Hot & Sour Soup & Fried Rice",
+    "noteEs": "Servido con rollo de huevo, 1 Crab Rangoon, sopa (huevo, wonton o agripicante) y arroz frito",
     "colors": [
       "#F0D4A8",
       "#D49B54",
@@ -1035,8 +1062,10 @@
     "id": "fried_rice",
     "cn": "炒饭类",
     "en": "Fried Rice",
+    "es": "Arroz Frito",
     "noteCn": "",
     "noteEn": "",
+    "noteEs": "",
     "colors": [
       "#F5E3B3",
       "#E3C16F",
@@ -1048,8 +1077,10 @@
     "id": "lo_mein",
     "cn": "捞面 (软面)",
     "en": "Lo Mein (Soft Noodles)",
+    "es": "Lo Mein (Fideos Suaves)",
     "noteCn": "",
     "noteEn": "",
+    "noteEs": "",
     "colors": [
       "#EFE0C6",
       "#D4AE74",
@@ -1061,8 +1092,10 @@
     "id": "chow_mein",
     "cn": "炒面 (脆面)",
     "en": "Chow Mein (Crispy Noodles)",
+    "es": "Chow Mein (Fideos Crujientes)",
     "noteCn": "非软面，另附脆面",
     "noteEn": "Not Soft Noodle. Served with Crispy Noodles on the side",
+    "noteEs": "No es fideo suave. Servido con fideos crujientes aparte",
     "colors": [
       "#F2DFC2",
       "#D8AF6E",
@@ -1074,8 +1107,10 @@
     "id": "egg_foo_young",
     "cn": "芙蓉蛋",
     "en": "Egg Foo Young",
+    "es": "Egg Foo Young (Tortilla China)",
     "noteCn": "附炒饭（换捞面另加 $3）",
     "noteEn": "with Fried Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz frito (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#F9E6B8",
       "#E7C266",
@@ -1087,8 +1122,10 @@
     "id": "vegetable",
     "cn": "素菜类",
     "en": "Vegetable",
+    "es": "Vegetales",
     "noteCn": "附炒饭（换捞面另加 $3）",
     "noteEn": "with Fried Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz frito (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#D2E6C8",
       "#8FBC80",
@@ -1100,8 +1137,10 @@
     "id": "steamed",
     "cn": "健康蒸菜",
     "en": "Steamed Vegetable Delights",
+    "es": "Vegetales al Vapor",
     "noteCn": "附白饭（换捞面另加 $3）",
     "noteEn": "with White Rice (Lo Mein instead of Rice $3 extra)",
+    "noteEs": "Con arroz blanco (cambiar a Lo Mein por $3 extra)",
     "colors": [
       "#CBE5D9",
       "#7EB89E",
@@ -1113,8 +1152,10 @@
     "id": "appetizers",
     "cn": "头台小吃",
     "en": "Appetizers",
+    "es": "Aperitivos",
     "noteCn": "",
     "noteEn": "",
+    "noteEs": "",
     "colors": [
       "#F4D4BA",
       "#DF9E6D",
@@ -1126,8 +1167,10 @@
     "id": "soup",
     "cn": "汤类",
     "en": "Soup",
+    "es": "Sopas",
     "noteCn": "",
     "noteEn": "",
+    "noteEs": "",
     "colors": [
       "#F3DFC1",
       "#D8A872",
@@ -1139,8 +1182,10 @@
     "id": "sides",
     "cn": "配菜与酱料",
     "en": "Side Orders",
+    "es": "Acompañamientos y Salsas",
     "noteCn": "",
     "noteEn": "",
+    "noteEs": "",
     "colors": [
       "#E8E2D8",
       "#C5B9A8",
@@ -1152,8 +1197,10 @@
     "id": "beverage",
     "cn": "饮品",
     "en": "Beverage",
+    "es": "Bebidas",
     "noteCn": "",
     "noteEn": "",
+    "noteEs": "",
     "colors": [
       "#D3E4EC",
       "#88B4C8",
@@ -1165,8 +1212,10 @@
     "id": "all",
     "cn": "全部菜品",
     "en": "All Dishes",
+    "es": "Todos los Platos",
     "noteCn": "",
     "noteEn": "",
+    "noteEs": "",
     "colors": [
       "#E8DFD5",
       "#D6C7B2",
@@ -1175,17 +1224,115 @@
     "emoji": "🍽️"
   }
 ];
-    const DEFAULT_DISHES = [{"id": "gc-1", "category": "chicken", "cn": "杂菜鸡", "en": "Chicken with Vegetable", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-2", "category": "chicken", "cn": "蘑菇鸡片", "en": "Moo Goo Gai Pan", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-3", "category": "chicken", "cn": "蒙古鸡", "en": "Mongolian Chicken", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-4", "category": "chicken", "cn": "波本鸡", "en": "Bourbon Chicken", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-5", "category": "chicken", "cn": "甜酸鸡", "en": "Sweet and Sour Chicken", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-6", "category": "chicken", "cn": "菠萝鸡", "en": "Pineapple Chicken", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-7", "category": "chicken", "cn": "芝麻鸡", "en": "Sesame Chicken", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-8", "category": "chicken", "cn": "腰果鸡丁", "en": "Chicken with Cashew Nuts", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-9", "category": "chicken", "cn": "芥兰鸡", "en": "Chicken with Broccoli", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-10", "category": "chicken", "cn": "豆豉鸡", "en": "Chicken with Black Bean Sauce", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-11", "category": "chicken", "cn": "满洲鸡", "en": "Mandarin Chicken", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-12", "category": "chicken", "cn": "木须鸡", "en": "Mu Shu Chicken", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-13", "category": "chicken", "cn": "柠檬鸡", "en": "Lemon Chicken", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-14", "category": "chicken", "cn": "蜜汁鸡", "en": "Honey Chicken", "price": 12.95, "spicy": 0, "descCn": "酱汁另装", "descEn": "Sauce on the side", "images": []}, {"id": "gc-15", "category": "chicken", "cn": "鱼香蒜蓉鸡", "en": "Chicken with Garlic Sauce", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-16", "category": "chicken", "cn": "鲜菇鸡", "en": "Chicken with Mushrooms", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-17", "category": "chicken", "cn": "四川鸡", "en": "Szechuan Chicken", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-18", "category": "chicken", "cn": "宫保鸡丁", "en": "Kung Pao Chicken", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-19", "category": "chicken", "cn": "鱼香鸡", "en": "Yu Hsiang (Fragrant) Chicken", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-20", "category": "chicken", "cn": "咖喱鸡", "en": "Curry Chicken", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-21", "category": "chicken", "cn": "湖南鸡", "en": "Hunan Chicken", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-22", "category": "chicken", "cn": "左宗棠鸡", "en": "General Tso's Chicken", "price": 12.95, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-23", "category": "beef", "cn": "杂菜牛", "en": "Beef with Vegetable", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-24", "category": "beef", "cn": "青椒牛柳", "en": "Pepper Steak", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-25", "category": "beef", "cn": "蒙古牛肉", "en": "Mongolian Beef", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-26", "category": "beef", "cn": "腰果牛肉", "en": "Beef with Cashew Nuts", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-27", "category": "beef", "cn": "芥兰牛肉", "en": "Beef with Broccoli", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-28", "category": "beef", "cn": "豆豉牛肉", "en": "Beef with Black Bean Sauce", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-29", "category": "beef", "cn": "木须牛肉", "en": "Mu Shu Beef", "price": 15.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-30", "category": "beef", "cn": "宫保牛肉", "en": "Kung Pao Beef", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-31", "category": "beef", "cn": "鱼香牛肉", "en": "Yu Hsiang (Fragrant) Beef", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-32", "category": "beef", "cn": "咖喱牛肉", "en": "Curry Beef", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-33", "category": "beef", "cn": "沙茶牛肉", "en": "Sha Cha Beef", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-34", "category": "beef", "cn": "湖南牛肉", "en": "Hunan Beef", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-35", "category": "beef", "cn": "四川牛肉", "en": "Szechuan Beef", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-36", "category": "pork", "cn": "杂菜叉烧", "en": "Roast Pork with Chinese Vegetables", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-37", "category": "pork", "cn": "芥兰叉烧", "en": "Roast Pork with Broccoli", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-38", "category": "pork", "cn": "木须肉", "en": "Mu Shu Pork", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-39", "category": "pork", "cn": "回锅肉", "en": "Twice Cooked Pork", "price": 12.95, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-40", "category": "pork", "cn": "鱼香肉丝", "en": "Yu Hsiang (Fragrant) Pork", "price": 12.95, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-41", "category": "pork", "cn": "麻婆豆腐", "en": "Ma Po Bean Curd", "price": 12.95, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-42", "category": "seafood", "cn": "杂菜虾", "en": "Vegetable Shrimp", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-43", "category": "seafood", "cn": "虾龙糊", "en": "Shrimp with Lobster Sauce", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-44", "category": "seafood", "cn": "腰果虾仁", "en": "Shrimp with Cashew Nuts", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-45", "category": "seafood", "cn": "芥兰虾", "en": "Shrimp with Broccoli", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-46", "category": "seafood", "cn": "木须虾", "en": "Mu Shu Shrimp", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-47", "category": "seafood", "cn": "宫保虾仁", "en": "Kung Pao Shrimp", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-48", "category": "seafood", "cn": "鱼香虾", "en": "Yu Hsiang (Fragrant) Shrimp", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-49", "category": "seafood", "cn": "咖喱虾", "en": "Curry Shrimp", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-50", "category": "seafood", "cn": "沙茶虾", "en": "Sha Cha Shrimp", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-51", "category": "seafood", "cn": "湖南虾", "en": "Hunan Shrimp", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-52", "category": "seafood", "cn": "芥兰带子", "en": "Scallop with Broccoli", "price": 15.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-53", "category": "seafood", "cn": "鱼香带子", "en": "Yu Hsiang (Fragrant) Scallops", "price": 15.95, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-54", "category": "seafood", "cn": "双拼鸡虾", "en": "Chicken & Shrimp Combo", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-55", "category": "seafood", "cn": "甜酸虾", "en": "Sweet & Sour Shrimp", "price": 14.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-56", "category": "specialties", "cn": "全家福", "en": "Happy Family", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-57", "category": "specialties", "cn": "炒三鲜", "en": "Triple Delight", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-58", "category": "specialties", "cn": "雀巢三鲜", "en": "Phoenix Nest", "price": 16.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-59", "category": "specialties", "cn": "四川虾", "en": "Szechuan Shrimp", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-60", "category": "specialties", "cn": "陈皮鸡", "en": "Orange Peel Chicken", "price": 13.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-61", "category": "specialties", "cn": "牛肉锅巴", "en": "Beef Wor Bar", "price": 15.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-62", "category": "specialties", "cn": "海鲜锅巴", "en": "Seafood Wor Bar", "price": 17.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-63", "category": "specialties", "cn": "什锦锅巴", "en": "Subgum Wor Bar", "price": 15.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-64", "category": "teriyaki", "cn": "照烧鸡", "en": "Teriyaki Sautéed Chicken", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-65", "category": "teriyaki", "cn": "照烧牛肉", "en": "Teriyaki Sautéed Beef", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-66", "category": "teriyaki", "cn": "照烧大虾", "en": "Teriyaki Sautéed Shrimp", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-67", "category": "teriyaki", "cn": "照烧鸡牛双拼", "en": "Teriyaki Sautéed Chicken & Beef", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-68", "category": "teriyaki", "cn": "照烧鸡虾双拼", "en": "Teriyaki Sautéed Chicken & Shrimp", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-69", "category": "teriyaki", "cn": "照烧鸡牛虾三拼", "en": "Teriyaki Sautéed Chicken, Beef & Shrimp", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-70", "category": "combo", "cn": "C1. 鸡肉炒面套餐", "en": "C1. Chicken Chow Mein (Combo)", "price": 13.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-71", "category": "combo", "cn": "C2. 鲜虾炒面套餐", "en": "C2. Shrimp Chow Mein (Combo)", "price": 13.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-72", "category": "combo", "cn": "C3. 蘑菇鸡片套餐", "en": "C3. Moo Goo Gai Pan (Combo)", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-73", "category": "combo", "cn": "C4. 蒙古鸡套餐", "en": "C4. Mongolian Chicken (Combo)", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-74", "category": "combo", "cn": "C5. 蒙古牛肉套餐", "en": "C5. Mongolian Beef (Combo)", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-75", "category": "combo", "cn": "C6. 青椒牛柳套餐", "en": "C6. Pepper Steak (Combo)", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-76", "category": "combo", "cn": "C7. 芥兰牛肉套餐", "en": "C7. Beef with Broccoli (Combo)", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-77", "category": "combo", "cn": "C8. 湖南牛肉套餐", "en": "C8. Hunan Beef (Combo)", "price": 14.95, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-78", "category": "combo", "cn": "C9. 芝麻鸡套餐", "en": "C9. Sesame Chicken (Combo)", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-79", "category": "combo", "cn": "C10. 甜酸鸡套餐", "en": "C10. Sweet & Sour Chicken (Combo)", "price": 13.65, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-80", "category": "combo", "cn": "C11. 湖南鸡套餐", "en": "C11. Hunan Chicken (Combo)", "price": 13.65, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-81", "category": "combo", "cn": "C13. 捞面套餐", "en": "C13. Lo Mein (Combo)", "price": 13.75, "spicy": 0, "descCn": "可选鸡肉、虾、牛肉、猪肉或素菜", "descEn": "Choice of Chicken, Shrimp, Beef, Pork or Veggie", "images": []}, {"id": "gc-82", "category": "combo", "cn": "C14. 咖喱鸡套餐", "en": "C14. Curry Chicken (Combo)", "price": 13.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-83", "category": "combo", "cn": "C15. 腰果鸡丁套餐", "en": "C15. Chicken with Cashew Nuts (Combo)", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-84", "category": "combo", "cn": "C16. 宫保鸡丁套餐", "en": "C16. Kung Pao Chicken (Combo)", "price": 13.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-85", "category": "combo", "cn": "C17. 蜜汁鸡套餐", "en": "C17. Honey Chicken (Combo)", "price": 13.75, "spicy": 0, "descCn": "酱汁另装", "descEn": "Sauce on the side", "images": []}, {"id": "gc-86", "category": "combo", "cn": "C18. 炒饭套餐", "en": "C18. Fried Rice (Combo)", "price": 13.75, "spicy": 0, "descCn": "可选鸡肉、虾、牛肉、猪肉或素菜", "descEn": "Choice of Chicken, Shrimp, Beef, Pork or Veggie", "images": []}, {"id": "gc-87", "category": "combo", "cn": "C19. 左宗棠鸡套餐", "en": "C19. General Tso's Chicken (Combo)", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-88", "category": "combo", "cn": "C20. 芥兰鸡套餐", "en": "C20. Chicken with Broccoli (Combo)", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-89", "category": "fried_rice", "cn": "鸡肉炒饭", "en": "Chicken Fried Rice", "price": 8.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-90", "category": "fried_rice", "cn": "鲜虾炒饭", "en": "Shrimp Fried Rice", "price": 8.35, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-91", "category": "fried_rice", "cn": "牛肉炒饭", "en": "Beef Fried Rice", "price": 8.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-92", "category": "fried_rice", "cn": "叉烧炒饭", "en": "Roast Pork Fried Rice", "price": 8.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-93", "category": "fried_rice", "cn": "素菜炒饭", "en": "Vegetable Fried Rice", "price": 7.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-94", "category": "fried_rice", "cn": "菠萝炒饭", "en": "Pineapple Fried Rice", "price": 7.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-95", "category": "fried_rice", "cn": "本楼炒饭", "en": "House Special Fried Rice", "price": 8.55, "spicy": 0, "descCn": "含鸡肉、虾和猪肉", "descEn": "Chicken, Shrimp and Pork", "images": []}, {"id": "gc-96", "category": "lo_mein", "cn": "鸡肉捞面", "en": "Chicken Lo Mein", "price": 12.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-97", "category": "lo_mein", "cn": "鲜虾捞面", "en": "Shrimp Lo Mein", "price": 12.45, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-98", "category": "lo_mein", "cn": "牛肉捞面", "en": "Beef Lo Mein", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-99", "category": "lo_mein", "cn": "叉烧捞面", "en": "Roast Pork Lo Mein", "price": 11.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-100", "category": "lo_mein", "cn": "素菜捞面", "en": "Vegetable Lo Mein", "price": 11.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-101", "category": "lo_mein", "cn": "本楼捞面", "en": "House Special Lo Mein", "price": 12.95, "spicy": 0, "descCn": "含鸡肉、虾、牛肉和猪肉", "descEn": "Chicken, Shrimp, Beef and Pork", "images": []}, {"id": "gc-102", "category": "lo_mein", "cn": "星洲炒米粉", "en": "Singapore Rice Noodle", "price": 14.55, "spicy": 1, "descCn": "含鸡肉、虾和猪肉", "descEn": "Chicken, Shrimp and Pork", "images": []}, {"id": "gc-103", "category": "chow_mein", "cn": "鸡肉炒面 (脆面)", "en": "Chicken Chow Mein", "price": 11.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-104", "category": "chow_mein", "cn": "鲜虾炒面 (脆面)", "en": "Shrimp Chow Mein", "price": 12.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-105", "category": "chow_mein", "cn": "牛肉炒面 (脆面)", "en": "Beef Chow Mein", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-106", "category": "chow_mein", "cn": "叉烧炒面 (脆面)", "en": "Roast Pork Chow Mein", "price": 11.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-107", "category": "chow_mein", "cn": "素菜炒面 (脆面)", "en": "Vegetable Chow Mein", "price": 10.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-108", "category": "chow_mein", "cn": "本楼炒面 (脆面)", "en": "House Special Chow Mein", "price": 12.95, "spicy": 0, "descCn": "含鸡肉、虾、牛肉和猪肉", "descEn": "Chicken, Shrimp, Beef and Pork", "images": []}, {"id": "gc-109", "category": "egg_foo_young", "cn": "鸡肉芙蓉蛋", "en": "Chicken Egg Foo Young", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-110", "category": "egg_foo_young", "cn": "鲜虾芙蓉蛋", "en": "Shrimp Egg Foo Young", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-111", "category": "egg_foo_young", "cn": "牛肉芙蓉蛋", "en": "Beef Egg Foo Young", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-112", "category": "egg_foo_young", "cn": "叉烧芙蓉蛋", "en": "Roast Pork Egg Foo Young", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-113", "category": "egg_foo_young", "cn": "素菜芙蓉蛋", "en": "Vegetable Egg Foo Young", "price": 13.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-114", "category": "egg_foo_young", "cn": "本楼芙蓉蛋", "en": "House Special Egg Foo Young", "price": 13.95, "spicy": 0, "descCn": "含鸡肉、虾和猪肉", "descEn": "Chicken, Shrimp and Pork", "images": []}, {"id": "gc-115", "category": "vegetable", "cn": "什锦豆腐", "en": "Vegetable with Tofu", "price": 12.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-116", "category": "vegetable", "cn": "芝麻豆腐", "en": "Sesame Tofu", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-117", "category": "vegetable", "cn": "宫保豆腐", "en": "Kung Pao Tofu", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-118", "category": "vegetable", "cn": "照烧豆腐", "en": "Teriyaki Tofu", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-119", "category": "vegetable", "cn": "蚝油芥兰", "en": "Fresh Broccoli with Oyster Sauce", "price": 9.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-120", "category": "vegetable", "cn": "素什锦", "en": "Chinese Mixed Vegetables", "price": 9.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-121", "category": "steamed", "cn": "水煮杂菜鸡", "en": "Steamed Chicken with Vegetable", "price": 10.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-122", "category": "steamed", "cn": "水煮杂菜虾", "en": "Steamed Shrimp with Vegetable", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-123", "category": "steamed", "cn": "水煮杂菜鸡虾", "en": "Steamed Chicken & Shrimp with Vegetable", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-124", "category": "steamed", "cn": "水煮什锦素菜", "en": "Steamed Chinese Mixed Vegetables", "price": 9.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-125", "category": "steamed", "cn": "水煮杂菜豆腐", "en": "Steamed Vegetables with Tofu", "price": 10.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-126", "category": "appetizers", "cn": "宝宝盘 (拼盘)", "en": "Pu Pu Platter", "price": 9.85, "spicy": 0, "descCn": "单人 $9.85 / 双人 $18.50；含蛋卷、虾多士、烤排骨、牛肉串、蟹角、鸡翅", "descEn": "$9.85 per Person / $18.50 for Two. Egg Roll, Shrimp Toast, BBQ Spare Ribs, Teriyaki Beef, Crab Rangoon & Chicken Wing", "images": []}, {"id": "gc-127", "category": "appetizers", "cn": "猪肉蛋卷 (1条)", "en": "Egg Roll (1) (w. Pork)", "price": 2.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-128", "category": "appetizers", "cn": "素春卷 (1条)", "en": "Vegetable Roll (1)", "price": 1.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-129", "category": "appetizers", "cn": "鲜虾春卷 (1条)", "en": "Spring Roll (1) (w. Shrimp)", "price": 2.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-130", "category": "appetizers", "cn": "炸鸡翅 (8只)", "en": "Fried Chicken Wings (8)", "price": 7.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-131", "category": "appetizers", "cn": "蜜汁烧烤鸡翅 (8只)", "en": "Honey BBQ Wings (8)", "price": 8.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-132", "category": "appetizers", "cn": "柠檬胡椒干炸鸡翅 (8只)", "en": "Lemon Pepper Dry Wings (8)", "price": 8.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-133", "category": "appetizers", "cn": "香辣鸡翅 (8只)", "en": "Hot & Spicy Chicken Wings (8)", "price": 8.55, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-134", "category": "appetizers", "cn": "照烧牛肉串 (4串)", "en": "Teriyaki Beef Sticks (4)", "price": 8.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-135", "category": "appetizers", "cn": "照烧牛肉串 (6串)", "en": "Teriyaki Beef Sticks (6)", "price": 10.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-136", "category": "appetizers", "cn": "照烧鸡肉串 (4串)", "en": "Teriyaki Chicken Sticks (4)", "price": 7.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-137", "category": "appetizers", "cn": "照烧鸡肉串 (6串)", "en": "Teriyaki Chicken Sticks (6)", "price": 10.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-138", "category": "appetizers", "cn": "烧烤排骨 (4根)", "en": "B-B-Q Spare Ribs (4)", "price": 8.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-139", "category": "appetizers", "cn": "虾多士 (6块)", "en": "Shrimp Toast (6)", "price": 6.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-140", "category": "appetizers", "cn": "锅贴", "en": "Pot Sticks", "price": 6.25, "spicy": 0, "descCn": "小份 6只 / 大份 12只", "descEn": "(S-6) / (L-12)", "images": []}, {"id": "gc-141", "category": "appetizers", "cn": "蒸饺 (6只)", "en": "Steamed Dumplings (6)", "price": 5.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-142", "category": "appetizers", "cn": "炸蟹角 (6只)", "en": "Crab Rangoons (6)", "price": 6.25, "spicy": 0, "descCn": "含奶油芝士", "descEn": "w. Cream Cheese", "images": []}, {"id": "gc-143", "category": "appetizers", "cn": "中式甜包 (10个)", "en": "Chinese Doughnuts (10)", "price": 5.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-144", "category": "soup", "cn": "蛋花汤", "en": "Egg Drop Soup", "price": 3.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-145", "category": "soup", "cn": "云吞汤", "en": "Wonton Soup", "price": 3.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-146", "category": "soup", "cn": "酸辣汤", "en": "Hot & Sour Soup", "price": 3.55, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-147", "category": "soup", "cn": "中式蔬菜汤", "en": "Chinese Vegetable Soup", "price": 3.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-148", "category": "soup", "cn": "鸡肉泡饭汤", "en": "Chicken Rice Soup", "price": 4.55, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-149", "category": "soup", "cn": "本楼云吞汤 (2人份)", "en": "House Special Wonton Soup (For 2)", "price": 8.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-150", "category": "sides", "cn": "白米饭", "en": "Steamed Rice", "price": 3.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-151", "category": "sides", "cn": "炒饭 (单点)", "en": "Fried Rice (Side Order)", "price": 3.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-152", "category": "sides", "cn": "捞面 (单点)", "en": "Lo Mein (Side Order)", "price": 4.95, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-153", "category": "sides", "cn": "清蒸西兰花 (小)", "en": "Steamed Broccoli (S)", "price": 5.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-154", "category": "sides", "cn": "炸薯条", "en": "Fries", "price": 3.85, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-155", "category": "sides", "cn": "什锦蔬菜 (小)", "en": "Mixed Vegetable (S)", "price": 5.85, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-156", "category": "sides", "cn": "脆面 (1碗)", "en": "Fried Noodle (One Bowl)", "price": 1.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-157", "category": "sides", "cn": "幸运饼干 (1个)", "en": "Fortune Cookie (1)", "price": 0.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-158", "category": "sides", "cn": "自制甜酸鸭酱", "en": "Homemade Duck Sauce", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-159", "category": "sides", "cn": "甜酸酱", "en": "Sweet & Sour Sauce", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-160", "category": "sides", "cn": "白酱 (虾酱)", "en": "White Sauce (Shrimp Sauce)", "price": 0.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-161", "category": "sides", "cn": "辣椒油", "en": "Hot Oil", "price": 1.0, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-162", "category": "sides", "cn": "辣芥末酱", "en": "Hot Mustard", "price": 1.0, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-163", "category": "sides", "cn": "酱油包 (10包)", "en": "Ten packets of Soy Sauce", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-164", "category": "sides", "cn": "鸭酱包 (10包)", "en": "Ten packets of Duck Sauce", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-165", "category": "sides", "cn": "芥末包 (10包)", "en": "Ten packets of Mustard Sauce", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-166", "category": "sides", "cn": "辣酱包 (10包)", "en": "Ten Packets of Hot Sauce", "price": 1.5, "spicy": 1, "descCn": "", "descEn": "", "images": []}, {"id": "gc-167", "category": "beverage", "cn": "中式热茶", "en": "Hot Chinese Tea", "price": 2.25, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-168", "category": "beverage", "cn": "冰茶", "en": "Iced Tea", "price": 2.5, "spicy": 0, "descCn": "", "descEn": "", "images": []}, {"id": "gc-169", "category": "beverage", "cn": "软饮 / 汽水", "en": "Soft Drinks", "price": 2.75, "spicy": 0, "descCn": "可乐、健怡可乐、雪碧、柠檬水、Dr. Pepper", "descEn": "Coke, Diet Coke, Sprite, Lemonade, Dr. Pepper", "images": []}, {"id": "gc-170", "category": "beverage", "cn": "甜茶 (1加仑)", "en": "One Gallon Sweet Tea", "price": 6.75, "spicy": 0, "descCn": "", "descEn": "", "images": []}];
-    const STORAGE_KEY = "grand_china_greer_menu_v2";
+    const DEFAULT_DISHES = [{"id": "gc-1", "category": "chicken", "cn": "杂菜鸡", "en": "Chicken with Vegetable", "es": "Pollo con Vegetales", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-2", "category": "chicken", "cn": "蘑菇鸡片", "en": "Moo Goo Gai Pan", "es": "Pollo con Champiñones (Moo Goo Gai Pan)", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-3", "category": "chicken", "cn": "蒙古鸡", "en": "Mongolian Chicken", "es": "Pollo Mongol", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-4", "category": "chicken", "cn": "波本鸡", "en": "Bourbon Chicken", "es": "Pollo Bourbon", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-5", "category": "chicken", "cn": "甜酸鸡", "en": "Sweet and Sour Chicken", "es": "Pollo Agridulce", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-6", "category": "chicken", "cn": "菠萝鸡", "en": "Pineapple Chicken", "es": "Pollo con Piña", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-7", "category": "chicken", "cn": "芝麻鸡", "en": "Sesame Chicken", "es": "Pollo con Sésamo", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-8", "category": "chicken", "cn": "腰果鸡丁", "en": "Chicken with Cashew Nuts", "es": "Pollo con Nueces de la India", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-9", "category": "chicken", "cn": "芥兰鸡", "en": "Chicken with Broccoli", "es": "Pollo con Brócoli", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-10", "category": "chicken", "cn": "豆豉鸡", "en": "Chicken with Black Bean Sauce", "es": "Pollo en Salsa de Frijol Negro", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-11", "category": "chicken", "cn": "满洲鸡", "en": "Mandarin Chicken", "es": "Pollo Mandarín", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-12", "category": "chicken", "cn": "木须鸡", "en": "Mu Shu Chicken", "es": "Pollo Mu Shu", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-13", "category": "chicken", "cn": "柠檬鸡", "en": "Lemon Chicken", "es": "Pollo al Limón", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-14", "category": "chicken", "cn": "蜜汁鸡", "en": "Honey Chicken", "es": "Pollo a la Miel", "price": 12.95, "spicy": 0, "descCn": "酱汁另装", "descEn": "Sauce on the side", "descEs": "Salsa aparte", "images": []}, {"id": "gc-15", "category": "chicken", "cn": "鱼香蒜蓉鸡", "en": "Chicken with Garlic Sauce", "es": "Pollo en Salsa de Ajo", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-16", "category": "chicken", "cn": "鲜菇鸡", "en": "Chicken with Mushrooms", "es": "Pollo con Hongos", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-17", "category": "chicken", "cn": "四川鸡", "en": "Szechuan Chicken", "es": "Pollo Estilo Szechuan", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-18", "category": "chicken", "cn": "宫保鸡丁", "en": "Kung Pao Chicken", "es": "Pollo Kung Pao", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-19", "category": "chicken", "cn": "鱼香鸡", "en": "Yu Hsiang (Fragrant) Chicken", "es": "Pollo Yu Hsiang (Aromático)", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-20", "category": "chicken", "cn": "咖喱鸡", "en": "Curry Chicken", "es": "Pollo al Curry", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-21", "category": "chicken", "cn": "湖南鸡", "en": "Hunan Chicken", "es": "Pollo Estilo Hunan", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-22", "category": "chicken", "cn": "左宗棠鸡", "en": "General Tso's Chicken", "es": "Pollo General Tso", "price": 12.95, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-23", "category": "beef", "cn": "杂菜牛", "en": "Beef with Vegetable", "es": "Res con Vegetales", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-24", "category": "beef", "cn": "青椒牛柳", "en": "Pepper Steak", "es": "Bistec con Pimientos", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-25", "category": "beef", "cn": "蒙古牛肉", "en": "Mongolian Beef", "es": "Res Estilo Mongol", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-26", "category": "beef", "cn": "腰果牛肉", "en": "Beef with Cashew Nuts", "es": "Res con Nueces de la India", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-27", "category": "beef", "cn": "芥兰牛肉", "en": "Beef with Broccoli", "es": "Res con Brócoli", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-28", "category": "beef", "cn": "豆豉牛肉", "en": "Beef with Black Bean Sauce", "es": "Res en Salsa de Frijol Negro", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-29", "category": "beef", "cn": "木须牛肉", "en": "Mu Shu Beef", "es": "Res Mu Shu", "price": 15.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-30", "category": "beef", "cn": "宫保牛肉", "en": "Kung Pao Beef", "es": "Res Kung Pao", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-31", "category": "beef", "cn": "鱼香牛肉", "en": "Yu Hsiang (Fragrant) Beef", "es": "Res Yu Hsiang (Aromática)", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-32", "category": "beef", "cn": "咖喱牛肉", "en": "Curry Beef", "es": "Res al Curry", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-33", "category": "beef", "cn": "沙茶牛肉", "en": "Sha Cha Beef", "es": "Res en Salsa Sha Cha", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-34", "category": "beef", "cn": "湖南牛肉", "en": "Hunan Beef", "es": "Res Estilo Hunan", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-35", "category": "beef", "cn": "四川牛肉", "en": "Szechuan Beef", "es": "Res Estilo Szechuan", "price": 14.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-36", "category": "pork", "cn": "杂菜叉烧", "en": "Roast Pork with Chinese Vegetables", "es": "Cerdo Asado con Vegetales Chinos", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-37", "category": "pork", "cn": "芥兰叉烧", "en": "Roast Pork with Broccoli", "es": "Cerdo Asado con Brócoli", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-38", "category": "pork", "cn": "木须肉", "en": "Mu Shu Pork", "es": "Cerdo Mu Shu", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-39", "category": "pork", "cn": "回锅肉", "en": "Twice Cooked Pork", "es": "Cerdo Doblemente Cocido", "price": 12.95, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-40", "category": "pork", "cn": "鱼香肉丝", "en": "Yu Hsiang (Fragrant) Pork", "es": "Cerdo Yu Hsiang (Aromático)", "price": 12.95, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-41", "category": "pork", "cn": "麻婆豆腐", "en": "Ma Po Bean Curd", "es": "Tofu Ma Po", "price": 12.95, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-42", "category": "seafood", "cn": "杂菜虾", "en": "Vegetable Shrimp", "es": "Camarones con Vegetales", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-43", "category": "seafood", "cn": "虾龙糊", "en": "Shrimp with Lobster Sauce", "es": "Camarones en Salsa de Langosta", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-44", "category": "seafood", "cn": "腰果虾仁", "en": "Shrimp with Cashew Nuts", "es": "Camarones con Nueces de la India", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-45", "category": "seafood", "cn": "芥兰虾", "en": "Shrimp with Broccoli", "es": "Camarones con Brócoli", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-46", "category": "seafood", "cn": "木须虾", "en": "Mu Shu Shrimp", "es": "Camarones Mu Shu", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-47", "category": "seafood", "cn": "宫保虾仁", "en": "Kung Pao Shrimp", "es": "Camarones Kung Pao", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-48", "category": "seafood", "cn": "鱼香虾", "en": "Yu Hsiang (Fragrant) Shrimp", "es": "Camarones Yu Hsiang (Aromáticos)", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-49", "category": "seafood", "cn": "咖喱虾", "en": "Curry Shrimp", "es": "Camarones al Curry", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-50", "category": "seafood", "cn": "沙茶虾", "en": "Sha Cha Shrimp", "es": "Camarones en Salsa Sha Cha", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-51", "category": "seafood", "cn": "湖南虾", "en": "Hunan Shrimp", "es": "Camarones Estilo Hunan", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-52", "category": "seafood", "cn": "芥兰带子", "en": "Scallop with Broccoli", "es": "Vieiras con Brócoli", "price": 15.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-53", "category": "seafood", "cn": "鱼香带子", "en": "Yu Hsiang (Fragrant) Scallops", "es": "Vieiras Yu Hsiang (Aromáticas)", "price": 15.95, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-54", "category": "seafood", "cn": "双拼鸡虾", "en": "Chicken & Shrimp Combo", "es": "Combinado de Pollo y Camarones", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-55", "category": "seafood", "cn": "甜酸虾", "en": "Sweet & Sour Shrimp", "es": "Camarones Agridulces", "price": 14.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-56", "category": "specialties", "cn": "全家福", "en": "Happy Family", "es": "Familia Feliz (Res, Pollo, Cerdo y Mariscos)", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-57", "category": "specialties", "cn": "炒三鲜", "en": "Triple Delight", "es": "Triple Delicia", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-58", "category": "specialties", "cn": "雀巢三鲜", "en": "Phoenix Nest", "es": "Nido del Fénix", "price": 16.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-59", "category": "specialties", "cn": "四川虾", "en": "Szechuan Shrimp", "es": "Camarones Estilo Szechuan", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-60", "category": "specialties", "cn": "陈皮鸡", "en": "Orange Peel Chicken", "es": "Pollo a la Naranja", "price": 13.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-61", "category": "specialties", "cn": "牛肉锅巴", "en": "Beef Wor Bar", "es": "Res Wor Bar con Arroz Crujiente", "price": 15.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-62", "category": "specialties", "cn": "海鲜锅巴", "en": "Seafood Wor Bar", "es": "Mariscos Wor Bar con Arroz Crujiente", "price": 17.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-63", "category": "specialties", "cn": "什锦锅巴", "en": "Subgum Wor Bar", "es": "Subgum Wor Bar con Arroz Crujiente", "price": 15.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-64", "category": "teriyaki", "cn": "照烧鸡", "en": "Teriyaki Sautéed Chicken", "es": "Pollo Salteado Teriyaki", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-65", "category": "teriyaki", "cn": "照烧牛肉", "en": "Teriyaki Sautéed Beef", "es": "Res Salteada Teriyaki", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-66", "category": "teriyaki", "cn": "照烧大虾", "en": "Teriyaki Sautéed Shrimp", "es": "Camarones Salteados Teriyaki", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-67", "category": "teriyaki", "cn": "照烧鸡牛双拼", "en": "Teriyaki Sautéed Chicken & Beef", "es": "Pollo y Res Teriyaki", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-68", "category": "teriyaki", "cn": "照烧鸡虾双拼", "en": "Teriyaki Sautéed Chicken & Shrimp", "es": "Pollo y Camarones Teriyaki", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-69", "category": "teriyaki", "cn": "照烧鸡牛虾三拼", "en": "Teriyaki Sautéed Chicken, Beef & Shrimp", "es": "Pollo, Res y Camarones Teriyaki", "price": 14.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-70", "category": "combo", "cn": "C1. 鸡肉炒面套餐", "en": "C1. Chicken Chow Mein (Combo)", "es": "C1. Chow Mein de Pollo (Combo)", "price": 13.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-71", "category": "combo", "cn": "C2. 鲜虾炒面套餐", "en": "C2. Shrimp Chow Mein (Combo)", "es": "C2. Chow Mein de Camarones (Combo)", "price": 13.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-72", "category": "combo", "cn": "C3. 蘑菇鸡片套餐", "en": "C3. Moo Goo Gai Pan (Combo)", "es": "C3. Moo Goo Gai Pan (Combo)", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-73", "category": "combo", "cn": "C4. 蒙古鸡套餐", "en": "C4. Mongolian Chicken (Combo)", "es": "C4. Pollo Mongol (Combo)", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-74", "category": "combo", "cn": "C5. 蒙古牛肉套餐", "en": "C5. Mongolian Beef (Combo)", "es": "C5. Res Estilo Mongol (Combo)", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-75", "category": "combo", "cn": "C6. 青椒牛柳套餐", "en": "C6. Pepper Steak (Combo)", "es": "C6. Bistec con Pimientos (Combo)", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-76", "category": "combo", "cn": "C7. 芥兰牛肉套餐", "en": "C7. Beef with Broccoli (Combo)", "es": "C7. Res con Brócoli (Combo)", "price": 14.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-77", "category": "combo", "cn": "C8. 湖南牛肉套餐", "en": "C8. Hunan Beef (Combo)", "es": "C8. Res Estilo Hunan (Combo)", "price": 14.95, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-78", "category": "combo", "cn": "C9. 芝麻鸡套餐", "en": "C9. Sesame Chicken (Combo)", "es": "C9. Pollo con Sésamo (Combo)", "price": 14.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-79", "category": "combo", "cn": "C10. 甜酸鸡套餐", "en": "C10. Sweet & Sour Chicken (Combo)", "es": "C10. Pollo Agridulce (Combo)", "price": 13.65, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-80", "category": "combo", "cn": "C11. 湖南鸡套餐", "en": "C11. Hunan Chicken (Combo)", "es": "C11. Pollo Estilo Hunan (Combo)", "price": 13.65, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-81", "category": "combo", "cn": "C13. 捞面套餐", "en": "C13. Lo Mein (Combo)", "es": "C13. Lo Mein (Combo)", "price": 13.75, "spicy": 0, "descCn": "可选鸡肉、虾、牛肉、猪肉或素菜", "descEn": "Choice of Chicken, Shrimp, Beef, Pork or Veggie", "descEs": "A elegir: Pollo, Camarón, Res, Cerdo o Vegetales", "images": []}, {"id": "gc-82", "category": "combo", "cn": "C14. 咖喱鸡套餐", "en": "C14. Curry Chicken (Combo)", "es": "C14. Pollo al Curry (Combo)", "price": 13.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-83", "category": "combo", "cn": "C15. 腰果鸡丁套餐", "en": "C15. Chicken with Cashew Nuts (Combo)", "es": "C15. Pollo con Nueces de la India (Combo)", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-84", "category": "combo", "cn": "C16. 宫保鸡丁套餐", "en": "C16. Kung Pao Chicken (Combo)", "es": "C16. Pollo Kung Pao (Combo)", "price": 13.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-85", "category": "combo", "cn": "C17. 蜜汁鸡套餐", "en": "C17. Honey Chicken (Combo)", "es": "C17. Pollo a la Miel (Combo)", "price": 13.75, "spicy": 0, "descCn": "酱汁另装", "descEn": "Sauce on the side", "descEs": "Salsa aparte", "images": []}, {"id": "gc-86", "category": "combo", "cn": "C18. 炒饭套餐", "en": "C18. Fried Rice (Combo)", "es": "C18. Arroz Frito (Combo)", "price": 13.75, "spicy": 0, "descCn": "可选鸡肉、虾、牛肉、猪肉或素菜", "descEn": "Choice of Chicken, Shrimp, Beef, Pork or Veggie", "descEs": "A elegir: Pollo, Camarón, Res, Cerdo o Vegetales", "images": []}, {"id": "gc-87", "category": "combo", "cn": "C19. 左宗棠鸡套餐", "en": "C19. General Tso's Chicken (Combo)", "es": "C19. Pollo General Tso (Combo)", "price": 14.25, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-88", "category": "combo", "cn": "C20. 芥兰鸡套餐", "en": "C20. Chicken with Broccoli (Combo)", "es": "C20. Pollo con Brócoli (Combo)", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-89", "category": "fried_rice", "cn": "鸡肉炒饭", "en": "Chicken Fried Rice", "es": "Arroz Frito con Pollo", "price": 8.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-90", "category": "fried_rice", "cn": "鲜虾炒饭", "en": "Shrimp Fried Rice", "es": "Arroz Frito con Camarones", "price": 8.35, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-91", "category": "fried_rice", "cn": "牛肉炒饭", "en": "Beef Fried Rice", "es": "Arroz Frito con Res", "price": 8.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-92", "category": "fried_rice", "cn": "叉烧炒饭", "en": "Roast Pork Fried Rice", "es": "Arroz Frito con Cerdo Asado", "price": 8.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-93", "category": "fried_rice", "cn": "素菜炒饭", "en": "Vegetable Fried Rice", "es": "Arroz Frito con Vegetales", "price": 7.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-94", "category": "fried_rice", "cn": "菠萝炒饭", "en": "Pineapple Fried Rice", "es": "Arroz Frito con Piña", "price": 7.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-95", "category": "fried_rice", "cn": "本楼炒饭", "en": "House Special Fried Rice", "es": "Arroz Frito Especial de la Casa", "price": 8.55, "spicy": 0, "descCn": "含鸡肉、虾和猪肉", "descEn": "Chicken, Shrimp and Pork", "descEs": "Con pollo, camarones y cerdo", "images": []}, {"id": "gc-96", "category": "lo_mein", "cn": "鸡肉捞面", "en": "Chicken Lo Mein", "es": "Lo Mein de Pollo", "price": 12.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-97", "category": "lo_mein", "cn": "鲜虾捞面", "en": "Shrimp Lo Mein", "es": "Lo Mein de Camarones", "price": 12.45, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-98", "category": "lo_mein", "cn": "牛肉捞面", "en": "Beef Lo Mein", "es": "Lo Mein de Res", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-99", "category": "lo_mein", "cn": "叉烧捞面", "en": "Roast Pork Lo Mein", "es": "Lo Mein de Cerdo Asado", "price": 11.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-100", "category": "lo_mein", "cn": "素菜捞面", "en": "Vegetable Lo Mein", "es": "Lo Mein de Vegetales", "price": 11.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-101", "category": "lo_mein", "cn": "本楼捞面", "en": "House Special Lo Mein", "es": "Lo Mein Especial de la Casa", "price": 12.95, "spicy": 0, "descCn": "含鸡肉、虾、牛肉和猪肉", "descEn": "Chicken, Shrimp, Beef and Pork", "descEs": "Con pollo, camarones, res y cerdo", "images": []}, {"id": "gc-102", "category": "lo_mein", "cn": "星洲炒米粉", "en": "Singapore Rice Noodle", "es": "Fideos de Arroz Estilo Singapur", "price": 14.55, "spicy": 1, "descCn": "含鸡肉、虾和猪肉", "descEn": "Chicken, Shrimp and Pork", "descEs": "Con pollo, camarones y cerdo", "images": []}, {"id": "gc-103", "category": "chow_mein", "cn": "鸡肉炒面", "en": "Chicken Chow Mein", "es": "Chow Mein de Pollo", "price": 11.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-104", "category": "chow_mein", "cn": "鲜虾炒面", "en": "Shrimp Chow Mein", "es": "Chow Mein de Camarones", "price": 12.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-105", "category": "chow_mein", "cn": "牛肉炒面", "en": "Beef Chow Mein", "es": "Chow Mein de Res", "price": 12.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-106", "category": "chow_mein", "cn": "叉烧炒面", "en": "Roast Pork Chow Mein", "es": "Chow Mein de Cerdo Asado", "price": 11.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-107", "category": "chow_mein", "cn": "素菜炒面", "en": "Vegetable Chow Mein", "es": "Chow Mein de Vegetales", "price": 10.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-108", "category": "chow_mein", "cn": "本楼炒面", "en": "House Special Chow Mein", "es": "Chow Mein Especial de la Casa", "price": 12.95, "spicy": 0, "descCn": "含鸡肉、虾、牛肉和猪肉", "descEn": "Chicken, Shrimp, Beef and Pork", "descEs": "Con pollo, camarones, res y cerdo", "images": []}, {"id": "gc-109", "category": "egg_foo_young", "cn": "鸡肉芙蓉蛋", "en": "Chicken Egg Foo Young", "es": "Egg Foo Young de Pollo", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-110", "category": "egg_foo_young", "cn": "鲜虾芙蓉蛋", "en": "Shrimp Egg Foo Young", "es": "Egg Foo Young de Camarones", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-111", "category": "egg_foo_young", "cn": "牛肉芙蓉蛋", "en": "Beef Egg Foo Young", "es": "Egg Foo Young de Res", "price": 13.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-112", "category": "egg_foo_young", "cn": "叉烧芙蓉蛋", "en": "Roast Pork Egg Foo Young", "es": "Egg Foo Young de Cerdo Asado", "price": 13.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-113", "category": "egg_foo_young", "cn": "素菜芙蓉蛋", "en": "Vegetable Egg Foo Young", "es": "Egg Foo Young de Vegetales", "price": 13.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-114", "category": "egg_foo_young", "cn": "本楼芙蓉蛋", "en": "House Special Egg Foo Young", "es": "Egg Foo Young Especial de la Casa", "price": 13.95, "spicy": 0, "descCn": "含鸡肉、虾和猪肉", "descEn": "Chicken, Shrimp and Pork", "descEs": "Con pollo, camarones y cerdo", "images": []}, {"id": "gc-115", "category": "vegetable", "cn": "什锦豆腐", "en": "Vegetable with Tofu", "es": "Vegetales con Tofu", "price": 12.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-116", "category": "vegetable", "cn": "芝麻豆腐", "en": "Sesame Tofu", "es": "Tofu con Sésamo", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-117", "category": "vegetable", "cn": "宫保豆腐", "en": "Kung Pao Tofu", "es": "Tofu Kung Pao", "price": 12.75, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-118", "category": "vegetable", "cn": "照烧豆腐", "en": "Teriyaki Tofu", "es": "Tofu Teriyaki", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-119", "category": "vegetable", "cn": "蚝油芥兰", "en": "Fresh Broccoli with Oyster Sauce", "es": "Brócoli Fresco en Salsa de Ostras", "price": 9.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-120", "category": "vegetable", "cn": "素什锦", "en": "Chinese Mixed Vegetables", "es": "Vegetales Chinos Mixtos", "price": 9.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-121", "category": "steamed", "cn": "水煮杂菜鸡", "en": "Steamed Chicken with Vegetable", "es": "Pollo al Vapor con Vegetales", "price": 10.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-122", "category": "steamed", "cn": "水煮杂菜虾", "en": "Steamed Shrimp with Vegetable", "es": "Camarones al Vapor con Vegetales", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-123", "category": "steamed", "cn": "水煮杂菜鸡虾", "en": "Steamed Chicken & Shrimp with Vegetable", "es": "Pollo y Camarones al Vapor con Vegetales", "price": 12.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-124", "category": "steamed", "cn": "水煮什锦素菜", "en": "Steamed Chinese Mixed Vegetables", "es": "Vegetales Chinos Mixtos al Vapor", "price": 9.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-125", "category": "steamed", "cn": "水煮杂菜豆腐", "en": "Steamed Vegetables with Tofu", "es": "Vegetales al Vapor con Tofu", "price": 10.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-126", "category": "appetizers", "cn": "宝宝盘", "en": "Pu Pu Platter", "es": "Plato Pu Pu (Surtido)", "price": 9.85, "spicy": 0, "descCn": "单人 $9.85 / 双人 $18.50；含蛋卷、虾多士、烤排骨、牛肉串、蟹角、鸡翅", "descEn": "$9.85 per Person / $18.50 for Two. Egg Roll, Shrimp Toast, BBQ Spare Ribs, Teriyaki Beef, Crab Rangoon & Chicken Wing", "descEs": "$9.85 por persona / $18.50 para dos. Rollo de huevo, pan de camarón, costillas BBQ, brocheta de res, Crab Rangoon y alita", "images": []}, {"id": "gc-127", "category": "appetizers", "cn": "猪肉蛋卷", "en": "Egg Roll (1) (w. Pork)", "es": "Rollo de Huevo con Cerdo (1)", "price": 2.25, "spicy": 0, "descCn": "1条", "descEn": "1 piece", "descEs": "1 pieza", "images": []}, {"id": "gc-128", "category": "appetizers", "cn": "素春卷", "en": "Vegetable Roll (1)", "es": "Rollo de Vegetales (1)", "price": 1.75, "spicy": 0, "descCn": "1条", "descEn": "1 piece", "descEs": "1 pieza", "images": []}, {"id": "gc-129", "category": "appetizers", "cn": "鲜虾春卷", "en": "Spring Roll (1) (w. Shrimp)", "es": "Rollo Primavera con Camarón (1)", "price": 2.55, "spicy": 0, "descCn": "1条", "descEn": "1 piece", "descEs": "1 pieza", "images": []}, {"id": "gc-130", "category": "appetizers", "cn": "炸鸡翅", "en": "Fried Chicken Wings (8)", "es": "Alitas de Pollo Fritas (8)", "price": 7.95, "spicy": 0, "descCn": "8只", "descEn": "8 pieces", "descEs": "8 piezas", "images": []}, {"id": "gc-131", "category": "appetizers", "cn": "蜜汁烧烤鸡翅", "en": "Honey BBQ Wings (8)", "es": "Alitas BBQ con Miel (8)", "price": 8.55, "spicy": 0, "descCn": "8只", "descEn": "8 pieces", "descEs": "8 piezas", "images": []}, {"id": "gc-132", "category": "appetizers", "cn": "柠檬胡椒干炸鸡翅", "en": "Lemon Pepper Dry Wings (8)", "es": "Alitas Secas Limón y Pimienta (8)", "price": 8.55, "spicy": 0, "descCn": "8只", "descEn": "8 pieces", "descEs": "8 piezas", "images": []}, {"id": "gc-133", "category": "appetizers", "cn": "香辣鸡翅", "en": "Hot & Spicy Chicken Wings (8)", "es": "Alitas Picantes (8)", "price": 8.55, "spicy": 1, "descCn": "8只", "descEn": "8 pieces", "descEs": "8 piezas", "images": []}, {"id": "gc-134", "category": "appetizers", "cn": "照烧牛肉串 (4串)", "en": "Teriyaki Beef Sticks (4)", "es": "Brochetas de Res Teriyaki (4)", "price": 8.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-135", "category": "appetizers", "cn": "照烧牛肉串 (6串)", "en": "Teriyaki Beef Sticks (6)", "es": "Brochetas de Res Teriyaki (6)", "price": 10.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-136", "category": "appetizers", "cn": "照烧鸡肉串 (4串)", "en": "Teriyaki Chicken Sticks (4)", "es": "Brochetas de Pollo Teriyaki (4)", "price": 7.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-137", "category": "appetizers", "cn": "照烧鸡肉串 (6串)", "en": "Teriyaki Chicken Sticks (6)", "es": "Brochetas de Pollo Teriyaki (6)", "price": 10.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-138", "category": "appetizers", "cn": "烧烤排骨", "en": "B-B-Q Spare Ribs (4)", "es": "Costillas BBQ (4)", "price": 8.95, "spicy": 0, "descCn": "4根", "descEn": "4 pieces", "descEs": "4 piezas", "images": []}, {"id": "gc-139", "category": "appetizers", "cn": "虾多士", "en": "Shrimp Toast (6)", "es": "Tostadas de Camarón (6)", "price": 6.55, "spicy": 0, "descCn": "6块", "descEn": "6 pieces", "descEs": "6 piezas", "images": []}, {"id": "gc-140", "category": "appetizers", "cn": "锅贴", "en": "Pot Sticks", "es": "Empanadillas Doradas (Pot Stickers)", "price": 6.25, "spicy": 0, "descCn": "小份 6只 / 大份 12只", "descEn": "(S-6) / (L-12)", "descEs": "(Pequeño 6) / (Grande 12)", "images": []}, {"id": "gc-141", "category": "appetizers", "cn": "蒸饺", "en": "Steamed Dumplings (6)", "es": "Empanadillas al Vapor (6)", "price": 5.55, "spicy": 0, "descCn": "6只", "descEn": "6 pieces", "descEs": "6 piezas", "images": []}, {"id": "gc-142", "category": "appetizers", "cn": "炸蟹角", "en": "Crab Rangoons (6)", "es": "Crab Rangoons (6)", "price": 6.25, "spicy": 0, "descCn": "6只，含奶油芝士", "descEn": "6 pieces, w. Cream Cheese", "descEs": "6 piezas, con queso crema", "images": []}, {"id": "gc-143", "category": "appetizers", "cn": "中式甜包", "en": "Chinese Doughnuts (10)", "es": "Donas Chinas (10)", "price": 5.55, "spicy": 0, "descCn": "10个", "descEn": "10 pieces", "descEs": "10 piezas", "images": []}, {"id": "gc-144", "category": "soup", "cn": "蛋花汤", "en": "Egg Drop Soup", "es": "Sopa de Huevo", "price": 3.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-145", "category": "soup", "cn": "云吞汤", "en": "Wonton Soup", "es": "Sopa de Wonton", "price": 3.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-146", "category": "soup", "cn": "酸辣汤", "en": "Hot & Sour Soup", "es": "Sopa Agripicante", "price": 3.55, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-147", "category": "soup", "cn": "中式蔬菜汤", "en": "Chinese Vegetable Soup", "es": "Sopa de Vegetales Chinos", "price": 3.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-148", "category": "soup", "cn": "鸡肉泡饭汤", "en": "Chicken Rice Soup", "es": "Sopa de Pollo con Arroz", "price": 4.55, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-149", "category": "soup", "cn": "本楼云吞汤", "en": "House Special Wonton Soup (For 2)", "es": "Sopa Especial de Wonton (Para 2)", "price": 8.95, "spicy": 0, "descCn": "2人份", "descEn": "For 2", "descEs": "Para 2 personas", "images": []}, {"id": "gc-150", "category": "sides", "cn": "白米饭", "en": "Steamed Rice", "es": "Arroz Blanco al Vapor", "price": 3.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-151", "category": "sides", "cn": "炒饭 (单点)", "en": "Fried Rice (Side Order)", "es": "Arroz Frito (Orden Extra)", "price": 3.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-152", "category": "sides", "cn": "捞面 (单点)", "en": "Lo Mein (Side Order)", "es": "Lo Mein (Orden Extra)", "price": 4.95, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-153", "category": "sides", "cn": "清蒸西兰花", "en": "Steamed Broccoli (S)", "es": "Brócoli al Vapor (Pequeño)", "price": 5.25, "spicy": 0, "descCn": "小份", "descEn": "Small", "descEs": "Pequeño", "images": []}, {"id": "gc-154", "category": "sides", "cn": "炸薯条", "en": "Fries", "es": "Papas Fritas", "price": 3.85, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-155", "category": "sides", "cn": "什锦蔬菜", "en": "Mixed Vegetable (S)", "es": "Vegetales Mixtos (Pequeño)", "price": 5.85, "spicy": 0, "descCn": "小份", "descEn": "Small", "descEs": "Pequeño", "images": []}, {"id": "gc-156", "category": "sides", "cn": "脆面", "en": "Fried Noodle (One Bowl)", "es": "Fideos Crujientes (1 Tazón)", "price": 1.25, "spicy": 0, "descCn": "1碗", "descEn": "One Bowl", "descEs": "1 tazón", "images": []}, {"id": "gc-157", "category": "sides", "cn": "幸运饼干", "en": "Fortune Cookie (1)", "es": "Galleta de la Fortuna (1)", "price": 0.25, "spicy": 0, "descCn": "1个", "descEn": "1 piece", "descEs": "1 pieza", "images": []}, {"id": "gc-158", "category": "sides", "cn": "自制甜酸鸭酱", "en": "Homemade Duck Sauce", "es": "Salsa de Pato Casera", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-159", "category": "sides", "cn": "甜酸酱", "en": "Sweet & Sour Sauce", "es": "Salsa Agridulce", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-160", "category": "sides", "cn": "白酱", "en": "White Sauce (Shrimp Sauce)", "es": "Salsa Blanca (Salsa de Camarón)", "price": 0.75, "spicy": 0, "descCn": "虾酱", "descEn": "Shrimp Sauce", "descEs": "Salsa de camarón", "images": []}, {"id": "gc-161", "category": "sides", "cn": "辣椒油", "en": "Hot Oil", "es": "Aceite Picante", "price": 1.0, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-162", "category": "sides", "cn": "辣芥末酱", "en": "Hot Mustard", "es": "Mostaza Picante", "price": 1.0, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-163", "category": "sides", "cn": "酱油包 (10包)", "en": "Ten packets of Soy Sauce", "es": "10 Paquetes de Salsa de Soya", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-164", "category": "sides", "cn": "鸭酱包 (10包)", "en": "Ten packets of Duck Sauce", "es": "10 Paquetes de Salsa de Pato", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-165", "category": "sides", "cn": "芥末包 (10包)", "en": "Ten packets of Mustard Sauce", "es": "10 Paquetes de Mostaza", "price": 1.0, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-166", "category": "sides", "cn": "辣酱包 (10包)", "en": "Ten Packets of Hot Sauce", "es": "10 Paquetes de Salsa Picante", "price": 1.5, "spicy": 1, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-167", "category": "beverage", "cn": "中式热茶", "en": "Hot Chinese Tea", "es": "Té Chino Caliente", "price": 2.25, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-168", "category": "beverage", "cn": "冰茶", "en": "Iced Tea", "es": "Té Helado", "price": 2.5, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}, {"id": "gc-169", "category": "beverage", "cn": "软饮", "en": "Soft Drinks", "es": "Refrescos", "price": 2.75, "spicy": 0, "descCn": "可乐、健怡可乐、雪碧、柠檬水、Dr. Pepper", "descEn": "Coke, Diet Coke, Sprite, Lemonade, Dr. Pepper", "descEs": "Coca-Cola, Diet Coke, Sprite, Limonada, Dr. Pepper", "images": []}, {"id": "gc-170", "category": "beverage", "cn": "甜茶 (1加仑)", "en": "One Gallon Sweet Tea", "es": "Té Dulce (1 Galón)", "price": 6.75, "spicy": 0, "descCn": "", "descEn": "", "descEs": "", "images": []}];
+    const STORAGE_KEY = "grand_china_greer_menu_v3_trilingual";
 
+    // Automatically check GitHub images/ folder using Chinese dish name with common extensions
+    const IMG_EXTS = [".jpg", ".JPG", ".jpeg", ".JPEG", ".png", ".PNG", ".webp"];
+    const resolvedImgCache = {};
     const svgCache = {};
+
+    const UI_TEXT = {
+      all: {
+        brandSub: "Greer, SC · 中 / EN / ES",
+        searchPlaceholder: "搜索 / Search / Buscar...",
+        addBtn: "+ 添加菜品",
+        cartBtn: "已选",
+        itemsCount: (n) => `${n} 道 / items`,
+        spicyBadge: "🌶️ 辣 / Spicy",
+        spicyTag: "🌶️ 辣 / Spicy / Picante",
+        emptySearch: "没有找到匹配的菜品 / No matching dishes / No se encontraron platos.",
+        addToCartBtn: "加入已选清单 / Add to Order",
+        localPhotoBtn: "+ 本地预览图",
+        drawerTitle: "已选清单 / Order / Pedido",
+        closeBtn: "关闭",
+        totalLabel: "参考总价 / Est. Total",
+        drawerNote: "请向服务员展示此清单 / Show this list to your server / Muestre esta lista al mesero",
+        clearBtn: "清空",
+        confirmBtn: "完成选菜",
+        emptyCart: "暂未选择菜品 / Your list is empty / Su lista está vacía.",
+        addedToast: (name) => `已加入 / Added: ${name}`,
+        clearedToast: "已清空清单 / List cleared",
+        emptyCartToast: "清单还是空的 / List is empty",
+        confirmToast: "请将此页面展示给服务员 / Please show this screen to your server"
+      },
+      en: {
+        brandSub: "Greer, SC · Menu",
+        searchPlaceholder: "Search dishes...",
+        addBtn: "+ Add Dish",
+        cartBtn: "Order",
+        itemsCount: (n) => `${n} items`,
+        spicyBadge: "🌶️ Spicy",
+        spicyTag: "🌶️ Spicy",
+        emptySearch: "No matching dishes found.",
+        addToCartBtn: "Add to Order",
+        localPhotoBtn: "+ Local Photo",
+        drawerTitle: "Selected Items",
+        closeBtn: "Close",
+        totalLabel: "Est. Total",
+        drawerNote: "Please show this list to your server to order.",
+        clearBtn: "Clear",
+        confirmBtn: "Done",
+        emptyCart: "No items selected yet. Tap any dish to add.",
+        addedToast: (name) => `Added: ${name}`,
+        clearedToast: "Order list cleared",
+        emptyCartToast: "Your list is empty",
+        confirmToast: "Please show this screen to your server"
+      },
+      zh: {
+        brandSub: "Greer, SC · 电子菜单",
+        searchPlaceholder: "搜索中英文菜名...",
+        addBtn: "+ 添加菜品",
+        cartBtn: "已选",
+        itemsCount: (n) => `${n} 道菜品`,
+        spicyBadge: "🌶️ 辣",
+        spicyTag: "🌶️ 辣",
+        emptySearch: "没有找到匹配的菜品，试试换个关键词。",
+        addToCartBtn: "加入已选清单",
+        localPhotoBtn: "+ 本地预览图",
+        drawerTitle: "已选清单",
+        closeBtn: "关闭",
+        totalLabel: "参考总价",
+        drawerNote: "请直接向服务员展示此清单核对点单",
+        clearBtn: "清空",
+        confirmBtn: "完成选菜",
+        emptyCart: "暂未选择菜品，点击菜品卡片即可加入。",
+        addedToast: (name) => `已加入：${name}`,
+        clearedToast: "已清空清单",
+        emptyCartToast: "清单还是空的哦",
+        confirmToast: "请将此页面展示给服务员核对点单"
+      },
+      es: {
+        brandSub: "Greer, SC · Menú",
+        searchPlaceholder: "Buscar platos...",
+        addBtn: "+ Agregar",
+        cartBtn: "Pedido",
+        itemsCount: (n) => `${n} platos`,
+        spicyBadge: "🌶️ Picante",
+        spicyTag: "🌶️ Picante",
+        emptySearch: "No se encontraron platos que coincidan.",
+        addToCartBtn: "Agregar al Pedido",
+        localPhotoBtn: "+ Foto Local",
+        drawerTitle: "Platos Seleccionados",
+        closeBtn: "Cerrar",
+        totalLabel: "Total Est.",
+        drawerNote: "Muestre esta lista al mesero para ordenar.",
+        clearBtn: "Limpiar",
+        confirmBtn: "Listo",
+        emptyCart: "Aún no ha seleccionado platos. Toque cualquier plato para agregar.",
+        addedToast: (name) => `Agregado: ${name}`,
+        clearedToast: "Lista limpiada",
+        emptyCartToast: "Su lista está vacía",
+        confirmToast: "Muestre esta pantalla al mesero"
+      }
+    };
+
     function getPlaceholderSvg(dish) {
       if (svgCache[dish.id]) return svgCache[dish.id];
       const cat = CATEGORIES.find(c => c.id === dish.category) || CATEGORIES[CATEGORIES.length - 1];
       const [bg1, bg2, accent] = cat.colors;
       const emoji = cat.emoji;
-      const safeCn = dish.cn.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-      const safeEn = dish.en.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const esc = (s) => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -1194,31 +1341,55 @@
           </linearGradient>
         </defs>
         <rect width="800" height="600" fill="url(#g)"/>
-        <circle cx="400" cy="255" r="165" fill="#FFFDF9"/>
-        <circle cx="400" cy="255" r="142" fill="none" stroke="${accent}" stroke-width="3" stroke-dasharray="8 8" opacity="0.45"/>
-        <circle cx="400" cy="255" r="115" fill="${accent}" opacity="0.14"/>
-        <text x="400" y="288" font-size="104" text-anchor="middle">${emoji}</text>
-        <rect x="110" y="458" width="580" height="86" rx="22" fill="rgba(255,255,255,0.9)"/>
-        <text x="400" y="494" font-family="-apple-system,PingFang SC,sans-serif" font-size="24" font-weight="700" fill="#221E1A" text-anchor="middle">${safeCn}</text>
-        <text x="400" y="524" font-family="-apple-system,sans-serif" font-size="15" fill="#6E665E" text-anchor="middle">${safeEn}</text>
+        <circle cx="400" cy="240" r="158" fill="#FFFDF9"/>
+        <circle cx="400" cy="240" r="136" fill="none" stroke="${accent}" stroke-width="3" stroke-dasharray="8 8" opacity="0.45"/>
+        <circle cx="400" cy="240" r="110" fill="${accent}" opacity="0.14"/>
+        <text x="400" y="272" font-size="98" text-anchor="middle">${emoji}</text>
+        <rect x="80" y="438" width="640" height="114" rx="22" fill="rgba(255,255,255,0.92)"/>
+        <text x="400" y="474" font-family="-apple-system,PingFang SC,sans-serif" font-size="24" font-weight="700" fill="#221E1A" text-anchor="middle">${esc(dish.cn)}</text>
+        <text x="400" y="505" font-family="-apple-system,sans-serif" font-size="16" font-weight="600" fill="#4A443E" text-anchor="middle">${esc(dish.en)}</text>
+        <text x="400" y="532" font-family="-apple-system,sans-serif" font-size="14" fill="#7D746B" text-anchor="middle">${esc(dish.es)}</text>
       </svg>`;
       const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       svgCache[dish.id] = url;
       return url;
     }
 
-    function getDishImages(dish) {
-      if (dish.images && dish.images.length > 0) return dish.images;
-      return [getPlaceholderSvg(dish)];
+    function getInitialImgSrc(dish) {
+      if (dish.images && dish.images.length > 0) return dish.images[dish.images.length - 1];
+      if (resolvedImgCache[dish.id]) return resolvedImgCache[dish.id];
+      return "images/" + encodeURIComponent(dish.cn) + IMG_EXTS[0];
     }
+
+    window.handleDishImgError = function(img) {
+      const id = img.dataset.dishId;
+      const dish = dishes.find(d => d.id === id);
+      if (!dish) return;
+      const nextIdx = parseInt(img.dataset.extIdx || "0", 10) + 1;
+      if (nextIdx < IMG_EXTS.length) {
+        img.dataset.extIdx = String(nextIdx);
+        img.src = "images/" + encodeURIComponent(dish.cn) + IMG_EXTS[nextIdx];
+      } else {
+        img.onerror = null;
+        const ph = getPlaceholderSvg(dish);
+        resolvedImgCache[id] = ph;
+        img.src = ph;
+      }
+    };
+
+    window.handleDishImgLoad = function(img) {
+      const id = img.dataset.dishId;
+      if (id && img.src && !img.src.startsWith("data:image/svg+xml")) {
+        resolvedImgCache[id] = img.src;
+      }
+    };
 
     let dishes = loadDishes();
     let currentCategory = "chicken";
-    let currentLang = "both";
+    let currentLang = "all"; // all | en | zh | es
     let searchQuery = "";
     let cart = [];
     let activeDishId = null;
-    let activeImgIndex = 0;
     let newDishTempImg = null;
 
     function loadDishes() {
@@ -1233,7 +1404,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(dishes));
       } catch (e) {
-        showToast("本地存储空间已接近上限，建议减少单次上传大图数量");
+        showToast("本地缓存已满，建议直接上传照片到 GitHub 的 images 文件夹");
       }
     }
 
@@ -1245,10 +1416,41 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    function formatTitle(cn, en) {
-      if (currentLang === "zh") return { main: cn, sub: "" };
-      if (currentLang === "en") return { main: en, sub: "" };
-      return { main: cn, sub: en };
+    function getTitles(obj) {
+      if (currentLang === "en") return { main: obj.en, sub: "", third: "" };
+      if (currentLang === "zh") return { main: obj.cn, sub: "", third: "" };
+      if (currentLang === "es") return { main: obj.es || obj.en, sub: "", third: "" };
+      return { main: obj.cn, sub: obj.en, third: obj.es || "" };
+    }
+
+    function getDishNameSingle(dish) {
+      if (currentLang === "en") return dish.en;
+      if (currentLang === "es") return dish.es || dish.en;
+      return dish.cn;
+    }
+
+    function getDishDesc(dish) {
+      if (currentLang === "en") return dish.descEn || dish.descCn || "";
+      if (currentLang === "zh") return dish.descCn || dish.descEn || "";
+      if (currentLang === "es") return dish.descEs || dish.descEn || "";
+      const parts = [dish.descCn, dish.descEn, dish.descEs].filter(Boolean);
+      return [...new Set(parts)].join(" · ");
+    }
+
+    function applyUIText() {
+      const t = UI_TEXT[currentLang];
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("openAddDishBtn").textContent = t.addBtn;
+      document.getElementById("cartBtnLabel").textContent = t.cartBtn;
+      document.getElementById("addToCartDetailBtn").textContent = t.addToCartBtn;
+      document.getElementById("localPhotoBtn").textContent = t.localPhotoBtn;
+      document.getElementById("drawerTitle").textContent = t.drawerTitle;
+      document.getElementById("closeCartBtn").textContent = t.closeBtn;
+      document.getElementById("totalLabel").textContent = t.totalLabel;
+      document.getElementById("drawerNote").textContent = t.drawerNote;
+      document.getElementById("clearCartBtn").textContent = t.clearBtn;
+      document.getElementById("confirmCartBtn").textContent = t.confirmBtn;
     }
 
     function renderNav() {
@@ -1260,11 +1462,12 @@
           : dishes.filter(d => d.category === cat.id).length;
         const btn = document.createElement("button");
         btn.className = "nav-item" + (currentCategory === cat.id ? " active" : "");
-        const t = formatTitle(cat.cn, cat.en);
+        const t = getTitles(cat);
+        const subText = [t.sub, t.third].filter(Boolean).join(" · ");
         btn.innerHTML = `
           <div>
             <span class="nav-label-main">${t.main}</span>
-            ${t.sub ? `<span class="nav-label-sub">${t.sub}</span>` : ""}
+            ${subText ? `<span class="nav-label-sub">${subText}</span>` : ""}
           </div>
           <span class="nav-badge">${count}</span>
         `;
@@ -1279,14 +1482,18 @@
     }
 
     function renderGrid() {
+      const ui = UI_TEXT[currentLang];
       const catObj = CATEGORIES.find(c => c.id === currentCategory);
-      const tCat = formatTitle(catObj.cn, catObj.en);
-      document.getElementById("sectionTitle").textContent = tCat.sub ? `${tCat.main} · ${tCat.sub}` : tCat.main;
+      const tCat = getTitles(catObj);
+      document.getElementById("sectionTitle").textContent = [tCat.main, tCat.sub, tCat.third].filter(Boolean).join(" · ");
 
       const noteEl = document.getElementById("sectionNote");
-      const noteText = currentLang === "zh"
-        ? catObj.noteCn
-        : (currentLang === "en" ? catObj.noteEn : [catObj.noteCn, catObj.noteEn].filter(Boolean).join(" · "));
+      let noteText = "";
+      if (currentLang === "en") noteText = catObj.noteEn;
+      else if (currentLang === "zh") noteText = catObj.noteCn;
+      else if (currentLang === "es") noteText = catObj.noteEs;
+      else noteText = [catObj.noteCn, catObj.noteEn, catObj.noteEs].filter(Boolean).join(" / ");
+
       if (noteText) {
         noteEl.textContent = "📌 " + noteText;
         noteEl.classList.add("show");
@@ -1300,45 +1507,52 @@
         if (!matchCat) return false;
         if (!q) return true;
         return (
-          d.cn.toLowerCase().includes(q) ||
-          d.en.toLowerCase().includes(q) ||
+          (d.cn && d.cn.toLowerCase().includes(q)) ||
+          (d.en && d.en.toLowerCase().includes(q)) ||
+          (d.es && d.es.toLowerCase().includes(q)) ||
           (d.descCn && d.descCn.toLowerCase().includes(q)) ||
-          (d.descEn && d.descEn.toLowerCase().includes(q))
+          (d.descEn && d.descEn.toLowerCase().includes(q)) ||
+          (d.descEs && d.descEs.toLowerCase().includes(q))
         );
       });
 
-      document.getElementById("sectionCount").textContent = `${filtered.length} 道菜品`;
+      document.getElementById("sectionCount").textContent = ui.itemsCount(filtered.length);
       const grid = document.getElementById("dishGrid");
       grid.innerHTML = "";
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">没有找到匹配的菜品，试试换个关键词或分类。</div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${ui.emptySearch}</div>`;
         return;
       }
 
       filtered.forEach(d => {
         const card = document.createElement("article");
         card.className = "card";
-        const imgs = getDishImages(d);
-        const t = formatTitle(d.cn, d.en);
-        const desc = currentLang === "en" ? (d.descEn || d.descCn) : (d.descCn || d.descEn);
-        const spicyBadge = d.spicy > 0 ? `<span class="spicy-pill">🌶️ 辣</span>` : "";
-        const realCount = d.images ? d.images.length : 0;
-        const photoBadge = realCount > 0 ? `<span class="photo-count-pill">📷 ${realCount} 张实拍</span>` : "";
+        const t = getTitles(d);
+        const desc = getDishDesc(d);
+        const spicyBadge = d.spicy > 0 ? `<span class="spicy-pill">${ui.spicyBadge}</span>` : "";
+        const imgSrc = getInitialImgSrc(d);
+        const isCached = Boolean((d.images && d.images.length > 0) || resolvedImgCache[d.id]);
 
         card.innerHTML = `
           <div class="card-img-wrap">
-            <img class="card-img" src="${imgs[0]}" alt="${d.cn}" loading="lazy" />
+            <img class="card-img"
+                 src="${imgSrc}"
+                 alt="${d.cn}"
+                 loading="lazy"
+                 data-dish-id="${d.id}"
+                 data-ext-idx="0"
+                 ${isCached ? "" : 'onerror="handleDishImgError(this)" onload="handleDishImgLoad(this)"'} />
             ${spicyBadge}
-            ${photoBadge}
           </div>
           <div class="card-body">
-            <div class="card-title-cn">${t.main}</div>
-            ${t.sub ? `<div class="card-title-en">${t.sub}</div>` : ""}
+            <div class="card-title-main">${t.main}</div>
+            ${t.sub ? `<div class="card-title-sub">${t.sub}</div>` : ""}
+            ${t.third ? `<div class="card-title-third">${t.third}</div>` : ""}
             ${desc ? `<p class="card-desc">${desc}</p>` : `<div style="flex:1"></div>`}
             <div class="card-footer">
               <span class="price">$${Number(d.price).toFixed(2)}</span>
-              <button class="quick-add" title="加入已选">+</button>
+              <button class="quick-add" title="Add">+</button>
             </div>
           </div>
         `;
@@ -1354,7 +1568,6 @@
 
     function openDetail(dishId) {
       activeDishId = dishId;
-      activeImgIndex = 0;
       renderDetailModal();
       document.getElementById("detailBackdrop").classList.add("open");
     }
@@ -1362,57 +1575,49 @@
     function renderDetailModal() {
       const d = dishes.find(x => x.id === activeDishId);
       if (!d) return;
-      const imgs = getDishImages(d);
-      if (activeImgIndex >= imgs.length) activeImgIndex = 0;
+      const ui = UI_TEXT[currentLang];
 
-      document.getElementById("detailMainImg").src = imgs[activeImgIndex];
-      const thumbs = document.getElementById("detailThumbs");
-      thumbs.innerHTML = "";
-      imgs.forEach((src, idx) => {
-        const div = document.createElement("div");
-        div.className = "thumb" + (idx === activeImgIndex ? " active" : "");
-        div.innerHTML = `<img src="${src}" alt="" />`;
-        div.onclick = () => {
-          activeImgIndex = idx;
-          renderDetailModal();
-        };
-        thumbs.appendChild(div);
-      });
+      const imgEl = document.getElementById("detailMainImg");
+      const imgSrc = getInitialImgSrc(d);
+      const isCached = Boolean((d.images && d.images.length > 0) || resolvedImgCache[d.id]);
+      imgEl.dataset.dishId = d.id;
+      imgEl.dataset.extIdx = "0";
+      imgEl.onerror = isCached ? null : function() { handleDishImgError(this); };
+      imgEl.onload = isCached ? null : function() { handleDishImgLoad(this); };
+      imgEl.src = imgSrc;
 
-      const addPhotoBtn = document.createElement("button");
-      addPhotoBtn.className = "add-photo-btn";
-      addPhotoBtn.textContent = d.images && d.images.length > 0 ? "+ 追加实拍图" : "+ 上传实拍图";
-      addPhotoBtn.onclick = () => document.getElementById("appendPhotoInput").click();
-      thumbs.appendChild(addPhotoBtn);
+      document.getElementById("filenameHint").textContent = `images/${d.cn}.jpg`;
 
-      const t = formatTitle(d.cn, d.en);
-      document.getElementById("detailTitleCn").textContent = t.main;
-      document.getElementById("detailTitleEn").textContent = t.sub;
+      const t = getTitles(d);
+      document.getElementById("detailTitleMain").textContent = t.main;
+      document.getElementById("detailTitleSub").textContent = t.sub;
+      document.getElementById("detailTitleThird").textContent = t.third;
       document.getElementById("detailPrice").textContent = `$${Number(d.price).toFixed(2)}`;
 
       const catObj = CATEGORIES.find(c => c.id === d.category);
       const tagsEl = document.getElementById("detailTags");
       tagsEl.innerHTML = "";
       if (catObj) {
-        tagsEl.innerHTML += `<span class="tag">${catObj.emoji} ${catObj.cn} ${catObj.en}</span>`;
+        const ct = getTitles(catObj);
+        const catLabel = [ct.main, ct.sub, ct.third].filter(Boolean).join(" / ");
+        tagsEl.innerHTML += `<span class="tag">${catObj.emoji} ${catLabel}</span>`;
       }
       if (d.spicy > 0) {
-        tagsEl.innerHTML += `<span class="tag tag-spicy">🌶️ 辣 Spicy</span>`;
+        tagsEl.innerHTML += `<span class="tag tag-spicy">${ui.spicyTag}</span>`;
       }
 
       const descParts = [];
-      if (currentLang === "en") {
-        if (d.descEn) descParts.push(d.descEn);
-        if (catObj && catObj.noteEn) descParts.push(catObj.noteEn);
-      } else if (currentLang === "zh") {
-        if (d.descCn) descParts.push(d.descCn);
-        if (catObj && catObj.noteCn) descParts.push(catObj.noteCn);
-      } else {
-        if (d.descCn) descParts.push(d.descCn);
-        if (d.descEn && d.descEn !== d.descCn) descParts.push(d.descEn);
-        if (catObj && catObj.noteCn) descParts.push(`${catObj.noteCn} / ${catObj.noteEn}`);
+      const dishDesc = getDishDesc(d);
+      if (dishDesc) descParts.push(dishDesc);
+      if (catObj) {
+        if (currentLang === "en" && catObj.noteEn) descParts.push(catObj.noteEn);
+        else if (currentLang === "zh" && catObj.noteCn) descParts.push(catObj.noteCn);
+        else if (currentLang === "es" && catObj.noteEs) descParts.push(catObj.noteEs);
+        else if (currentLang === "all" && catObj.noteCn) {
+          descParts.push([catObj.noteCn, catObj.noteEn, catObj.noteEs].filter(Boolean).join("\n"));
+        }
       }
-      document.getElementById("detailDesc").textContent = descParts.join("\n");
+      document.getElementById("detailDesc").textContent = descParts.join("\n\n");
     }
 
     function compressImage(file, callback) {
@@ -1437,19 +1642,22 @@
       reader.readAsDataURL(file);
     }
 
+    document.getElementById("localPhotoBtn").onclick = () => {
+      document.getElementById("appendPhotoInput").click();
+    };
+
     document.getElementById("appendPhotoInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file || !activeDishId) return;
       compressImage(file, (dataUrl) => {
         const d = dishes.find(x => x.id === activeDishId);
         if (!d) return;
-        if (!d.images) d.images = [];
-        d.images.push(dataUrl);
-        activeImgIndex = d.images.length - 1;
+        d.images = [dataUrl];
+        resolvedImgCache[d.id] = dataUrl;
         saveDishes();
         renderDetailModal();
         renderGrid();
-        showToast("已保存菜品实拍图");
+        showToast("已在本机临时显示照片（多设备同步请传至 GitHub images 文件夹）");
       });
       e.target.value = "";
     });
@@ -1465,15 +1673,17 @@
           dishId,
           cn: d.cn,
           en: d.en,
+          es: d.es || d.en,
           price: Number(d.price),
           qty: 1
         });
       }
       updateCartUI();
-      showToast(`已加入：${d.cn}`);
+      showToast(UI_TEXT[currentLang].addedToast(getDishNameSingle(d)));
     }
 
     function updateCartUI() {
+      const ui = UI_TEXT[currentLang];
       const totalQty = cart.reduce((s, i) => s + i.qty, 0);
       const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
       document.getElementById("cartCount").textContent = totalQty;
@@ -1481,17 +1691,19 @@
 
       const list = document.getElementById("cartList");
       if (cart.length === 0) {
-        list.innerHTML = `<div class="empty-state">暂未选择菜品，点击菜品卡片即可加入。</div>`;
+        list.innerHTML = `<div class="empty-state">${ui.emptyCart}</div>`;
         return;
       }
       list.innerHTML = "";
       cart.forEach((item, idx) => {
         const row = document.createElement("div");
         row.className = "cart-item";
+        const t = getTitles(item);
+        const subNames = [t.sub, t.third].filter(Boolean).join(" · ");
         row.innerHTML = `
           <div class="cart-item-info">
-            <div class="cart-item-name">${item.cn}</div>
-            <div class="cart-item-sub">${item.en} · $${item.price.toFixed(2)}</div>
+            <div class="cart-item-name">${t.main}</div>
+            <div class="cart-item-sub">${subNames ? subNames + " · " : ""}$${item.price.toFixed(2)}</div>
           </div>
           <div class="qty-ctrl">
             <button class="qty-btn" data-act="dec">-</button>
@@ -1522,8 +1734,13 @@
         document.querySelectorAll("#langSwitch .lang-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentLang = btn.dataset.lang;
+        applyUIText();
         renderNav();
         renderGrid();
+        updateCartUI();
+        if (document.getElementById("detailBackdrop").classList.contains("open")) {
+          renderDetailModal();
+        }
       };
     });
 
@@ -1542,7 +1759,7 @@
 
     document.getElementById("openAddDishBtn").onclick = () => {
       newDishTempImg = null;
-      document.getElementById("newDishImgPreview").innerHTML = "点击选择照片";
+      document.getElementById("newDishImgPreview").innerHTML = "点击选择照片 / Tap to select photo";
       document.getElementById("addDishForm").reset();
       if (currentCategory !== "all") {
         document.getElementById("newCategory").value = currentCategory;
@@ -1567,6 +1784,7 @@
       e.preventDefault();
       const cn = document.getElementById("newNameCn").value.trim();
       const en = document.getElementById("newNameEn").value.trim();
+      const es = document.getElementById("newNameEs").value.trim() || en;
       const cat = document.getElementById("newCategory").value;
       const price = parseFloat(document.getElementById("newPrice").value) || 12.95;
       const spicy = parseInt(document.getElementById("newSpicy").value, 10) || 0;
@@ -1577,10 +1795,12 @@
         category: cat,
         cn,
         en,
+        es,
         price,
         spicy,
         descCn: desc,
         descEn: desc,
+        descEs: desc,
         images: newDishTempImg ? [newDishTempImg] : []
       };
 
@@ -1590,7 +1810,7 @@
       renderNav();
       renderGrid();
       document.getElementById("addDishBackdrop").classList.remove("open");
-      showToast(`已添加新菜品：${cn}`);
+      showToast(`已添加 / Added: ${cn}`);
     });
 
     document.getElementById("openCartBtn").onclick = () => {
@@ -1606,16 +1826,17 @@
     document.getElementById("clearCartBtn").onclick = () => {
       cart = [];
       updateCartUI();
-      showToast("已清空清单");
+      showToast(UI_TEXT[currentLang].clearedToast);
     };
     document.getElementById("confirmCartBtn").onclick = () => {
       if (cart.length === 0) {
-        showToast("清单还是空的哦");
+        showToast(UI_TEXT[currentLang].emptyCartToast);
         return;
       }
-      showToast("请将此页面展示给服务员核对点单");
+      showToast(UI_TEXT[currentLang].confirmToast);
     };
 
+    applyUIText();
     renderNav();
     renderGrid();
     updateCartUI();
