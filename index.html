@@ -126,11 +126,20 @@
     }
 
     .nav-label-sub {
-      font-size: 11px;
-      opacity: 0.78;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.92;
       display: block;
       margin-top: 2px;
       line-height: 1.3;
+    }
+
+    .nav-label-third {
+      font-size: 11px;
+      opacity: 0.56;
+      display: block;
+      margin-top: 2px;
+      line-height: 1.25;
     }
 
     .nav-badge {
@@ -359,18 +368,19 @@
     }
 
     .card-title-sub {
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 15px;
+      color: #3A332C;
       margin-top: 3px;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.35;
     }
 
     .card-title-third {
       font-size: 12px;
-      color: #8A8177;
-      margin-top: 2px;
-      line-height: 1.35;
+      color: #9A9086;
+      margin-top: 4px;
+      font-weight: 400;
+      line-height: 1.3;
     }
 
     .card-desc {
@@ -475,15 +485,17 @@
     }
 
     .detail-title-sub {
-      font-size: 16px;
-      color: var(--text-muted);
-      margin-top: 4px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #3A332C;
+      margin-top: 5px;
+      line-height: 1.3;
     }
 
     .detail-title-third {
-      font-size: 15px;
-      color: #8A8177;
-      margin-top: 3px;
+      font-size: 14px;
+      color: #9A9086;
+      margin-top: 6px;
     }
 
     .tag-row {
@@ -631,13 +643,13 @@
       <header class="topbar">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Search / 搜索 / Buscar..." />
+          <input type="text" id="searchInput" placeholder="Search / Buscar / 搜索..." />
         </div>
         <div class="lang-switch" id="langSwitch">
-          <button class="lang-btn active" data-lang="all">中/EN/ES</button>
+          <button class="lang-btn active" data-lang="all">EN/ES/中</button>
           <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中文</button>
           <button class="lang-btn" data-lang="es">Español</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
         </div>
         <button class="btn btn-outline" id="openAddDishBtn">+ Add</button>
       </header>
@@ -1024,13 +1036,13 @@
 
     const UI_TEXT = {
       all: {
-        brandSub: "Greer, SC · 中 / EN / ES",
-        searchPlaceholder: "搜索 / Search / Buscar...",
-        addBtn: "+ 添加菜品",
-        itemsCount: (n) => `${n} 道 / items`,
-        spicyBadge: "🌶️ 辣 / Spicy",
-        spicyTag: "🌶️ 辣 / Spicy / Picante",
-        emptySearch: "没有找到匹配的菜品 / No matching dishes / No se encontraron platos."
+        brandSub: "Greer, SC · EN / ES / 中",
+        searchPlaceholder: "Search / Buscar / 搜索...",
+        addBtn: "+ Add",
+        itemsCount: (n) => `${n} items / platos`,
+        spicyBadge: "🌶️ Spicy / Picante",
+        spicyTag: "🌶️ Spicy / Picante · 辣",
+        emptySearch: "No matching dishes / No se encontraron platos / 未找到菜品"
       },
       en: {
         brandSub: "Greer, SC · Menu",
@@ -1080,9 +1092,9 @@
         <circle cx="400" cy="240" r="110" fill="${accent}" opacity="0.14"/>
         <text x="400" y="272" font-size="98" text-anchor="middle">${emoji}</text>
         <rect x="80" y="438" width="640" height="114" rx="22" fill="rgba(255,255,255,0.92)"/>
-        <text x="400" y="474" font-family="-apple-system,PingFang SC,sans-serif" font-size="24" font-weight="700" fill="#221E1A" text-anchor="middle">${esc(dish.cn)}</text>
-        <text x="400" y="505" font-family="-apple-system,sans-serif" font-size="16" font-weight="600" fill="#4A443E" text-anchor="middle">${esc(dish.en)}</text>
-        <text x="400" y="532" font-family="-apple-system,sans-serif" font-size="14" fill="#7D746B" text-anchor="middle">${esc(dish.es)}</text>
+        <text x="400" y="472" font-family="-apple-system,sans-serif" font-size="22" font-weight="700" fill="#221E1A" text-anchor="middle">${esc(dish.en)}</text>
+        <text x="400" y="503" font-family="-apple-system,sans-serif" font-size="18" font-weight="600" fill="#3A332C" text-anchor="middle">${esc(dish.es)}</text>
+        <text x="400" y="532" font-family="-apple-system,PingFang SC,sans-serif" font-size="14" fill="#9A9086" text-anchor="middle">${esc(dish.cn)}</text>
       </svg>`;
       const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       svgCache[dish.id] = url;
@@ -1151,16 +1163,16 @@
 
     function getTitles(obj) {
       if (currentLang === "en") return { main: obj.en, sub: "", third: "" };
-      if (currentLang === "zh") return { main: obj.cn, sub: "", third: "" };
       if (currentLang === "es") return { main: obj.es || obj.en, sub: "", third: "" };
-      return { main: obj.cn, sub: obj.en, third: obj.es || "" };
+      if (currentLang === "zh") return { main: obj.cn, sub: "", third: "" };
+      return { main: obj.en, sub: obj.es || "", third: obj.cn };
     }
 
     function getDishDesc(dish) {
       if (currentLang === "en") return dish.descEn || dish.descCn || "";
-      if (currentLang === "zh") return dish.descCn || dish.descEn || "";
       if (currentLang === "es") return dish.descEs || dish.descEn || "";
-      const parts = [dish.descCn, dish.descEn, dish.descEs].filter(Boolean);
+      if (currentLang === "zh") return dish.descCn || dish.descEn || "";
+      const parts = [dish.descEn, dish.descEs, dish.descCn].filter(Boolean);
       return [...new Set(parts)].join(" · ");
     }
 
@@ -1181,11 +1193,11 @@
         const btn = document.createElement("button");
         btn.className = "nav-item" + (currentCategory === cat.id ? " active" : "");
         const t = getTitles(cat);
-        const subText = [t.sub, t.third].filter(Boolean).join(" · ");
         btn.innerHTML = `
           <div>
             <span class="nav-label-main">${t.main}</span>
-            ${subText ? `<span class="nav-label-sub">${subText}</span>` : ""}
+            ${t.sub ? `<span class="nav-label-sub">${t.sub}</span>` : ""}
+            ${t.third ? `<span class="nav-label-third">${t.third}</span>` : ""}
           </div>
           <span class="nav-badge">${count}</span>
         `;
@@ -1210,7 +1222,7 @@
       if (currentLang === "en") noteText = catObj.noteEn;
       else if (currentLang === "zh") noteText = catObj.noteCn;
       else if (currentLang === "es") noteText = catObj.noteEs;
-      else noteText = [catObj.noteCn, catObj.noteEn, catObj.noteEs].filter(Boolean).join(" / ");
+      else noteText = [catObj.noteEn, catObj.noteEs, catObj.noteCn].filter(Boolean).join(" / ");
 
       if (noteText) {
         noteEl.textContent = "📌 " + noteText;
@@ -1321,7 +1333,7 @@
         else if (currentLang === "zh" && catObj.noteCn) descParts.push(catObj.noteCn);
         else if (currentLang === "es" && catObj.noteEs) descParts.push(catObj.noteEs);
         else if (currentLang === "all" && catObj.noteCn) {
-          descParts.push([catObj.noteCn, catObj.noteEn, catObj.noteEs].filter(Boolean).join("\n"));
+          descParts.push([catObj.noteEn, catObj.noteEs, catObj.noteCn].filter(Boolean).join("\n"));
         }
       }
       document.getElementById("detailDesc").textContent = descParts.join("\n\n");
