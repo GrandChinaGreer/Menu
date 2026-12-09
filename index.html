@@ -835,13 +835,14 @@
       <header class="topbar">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Search / Buscar / 搜索..." />
+          <input type="text" id="searchInput" placeholder="Search dishes..." />
         </div>
         <div class="lang-switch" id="langSwitch">
-          <button class="lang-btn active" data-lang="all">EN/ES/中</button>
-          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn active" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="es">Español</button>
           <button class="lang-btn" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="all">ES/中</button>
+          <button class="lang-btn" data-lang="es_en">ES/EN</button>
         </div>
         <button class="btn btn-outline" id="openAddDishBtn">+ Add</button>
       </header>
@@ -871,10 +872,11 @@
       <div class="detail-info" id="detailInfo">
         <div class="detail-lang-row">
           <div class="lang-switch" id="detailLangSwitch">
-            <button class="lang-btn active" data-lang="all">EN/ES/中</button>
-            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn active" data-lang="en">EN</button>
             <button class="lang-btn" data-lang="es">Español</button>
             <button class="lang-btn" data-lang="zh">中文</button>
+            <button class="lang-btn" data-lang="all">ES/中</button>
+            <button class="lang-btn" data-lang="es_en">ES/EN</button>
           </div>
         </div>
         <div>
@@ -1254,18 +1256,18 @@
 
     const UI_TEXT = {
       all: {
-        brandSub: "Greer, SC · EN / ES / 中",
-        searchPlaceholder: "Search / Buscar / 搜索...",
-        addBtn: "+ Add",
-        itemsCount: (n) => `${n} items / platos`,
-        spicyBadge: "🌶️ Spicy / Picante",
-        spicyTag: "🌶️ Spicy / Picante · 辣",
-        emptySearch: "No matching dishes / No se encontraron platos / 未找到菜品",
-        swipeHint: "Swipe / Deslizar / 左右滑动",
-        ingredientsLabel: "🥬 Ingredients / Ingredientes · 主要配料",
-        ingredientsEmpty: "Freshly prepared to order — please ask your server for ingredient or allergen details.\nPreparado al momento — consulte con su mesero sobre ingredientes o alérgenos.",
-        descLabel: "📝 Description / Descripción · 菜品介绍",
-        descEmpty: "Prepared fresh in our wok with house signature sauce.\nPreparado al momento en nuestro wok con salsa de la casa."
+        brandSub: "Greer, SC · ES / 中",
+        searchPlaceholder: "Buscar / 搜索...",
+        addBtn: "+ Agregar / 添加",
+        itemsCount: (n) => `${n} platos / 道`,
+        spicyBadge: "🌶️ Picante / 辣",
+        spicyTag: "🌶️ Picante · 辣",
+        emptySearch: "No se encontraron platos / 未找到菜品",
+        swipeHint: "Deslizar / 左右滑动",
+        ingredientsLabel: "🥬 Ingredientes · 主要配料",
+        ingredientsEmpty: "Preparado al momento — consulte con su mesero sobre ingredientes o alérgenos.\n现点现炒，具体配料及过敏原可咨询服务员。",
+        descLabel: "📝 Descripción · 菜品介绍",
+        descEmpty: "Preparado al momento en nuestro wok con nuestra salsa especial de la casa.\n新鲜现炒，配本店秘制酱汁。"
       },
       en: {
         brandSub: "Greer, SC · Menu",
@@ -1308,6 +1310,20 @@
         ingredientsEmpty: "Preparado al momento — consulte con su mesero sobre ingredientes o alérgenos.",
         descLabel: "📝 Descripción",
         descEmpty: "Preparado al momento en nuestro wok con nuestra salsa especial de la casa."
+      },
+      es_en: {
+        brandSub: "Greer, SC · ES / EN",
+        searchPlaceholder: "Buscar / Search...",
+        addBtn: "+ Agregar / Add",
+        itemsCount: (n) => `${n} platos / items`,
+        spicyBadge: "🌶️ Picante / Spicy",
+        spicyTag: "🌶️ Picante / Spicy",
+        emptySearch: "No se encontraron platos / No matching dishes.",
+        swipeHint: "Deslizar / Swipe",
+        ingredientsLabel: "🥬 Ingredientes / Ingredients",
+        ingredientsEmpty: "Preparado al momento — consulte con su mesero sobre ingredientes o alérgenos.\nFreshly prepared to order — please ask your server for ingredient or allergen details.",
+        descLabel: "📝 Descripción / Description",
+        descEmpty: "Preparado al momento en nuestro wok con nuestra salsa especial de la casa.\nPrepared fresh in our wok with our house signature sauce."
       }
     };
 
@@ -1370,7 +1386,7 @@
 
     let dishes = loadDishes();
     let currentCategory = "chicken";
-    let currentLang = "all"; // all | en | zh | es
+    let currentLang = "en"; // en | es | zh | all (ES/中)
     let searchQuery = "";
     let activeDishId = null;
     let newDishTempImg = null;
@@ -1403,14 +1419,23 @@
       if (currentLang === "en") return { main: obj.en, sub: "", third: "" };
       if (currentLang === "es") return { main: obj.es || obj.en, sub: "", third: "" };
       if (currentLang === "zh") return { main: obj.cn, sub: "", third: "" };
-      return { main: obj.en, sub: obj.es || "", third: obj.cn };
+      if (currentLang === "es_en") {
+        const es = obj.es || obj.en;
+        const en = obj.en || "";
+        return { main: es, sub: es === en ? "" : en, third: "" };
+      }
+      return { main: obj.es || obj.en, sub: "", third: obj.cn };
     }
 
     function getDishDesc(dish) {
       if (currentLang === "en") return dish.descEn || dish.descCn || "";
       if (currentLang === "es") return dish.descEs || dish.descEn || "";
       if (currentLang === "zh") return dish.descCn || dish.descEn || "";
-      const parts = [dish.descEn, dish.descEs, dish.descCn].filter(Boolean);
+      if (currentLang === "es_en") {
+        const parts = [dish.descEs, dish.descEn].filter(Boolean);
+        return [...new Set(parts)].join(" · ");
+      }
+      const parts = [dish.descEs, dish.descCn].filter(Boolean);
       return [...new Set(parts)].join(" · ");
     }
 
@@ -1463,7 +1488,8 @@
       if (currentLang === "en") noteText = catObj.noteEn;
       else if (currentLang === "zh") noteText = catObj.noteCn;
       else if (currentLang === "es") noteText = catObj.noteEs;
-      else noteText = [catObj.noteEn, catObj.noteEs, catObj.noteCn].filter(Boolean).join(" / ");
+      else if (currentLang === "es_en") noteText = [catObj.noteEs, catObj.noteEn].filter(Boolean).join(" / ");
+      else noteText = [catObj.noteEs, catObj.noteCn].filter(Boolean).join(" / ");
 
       if (noteText) {
         noteEl.textContent = "📌 " + noteText;
@@ -1598,11 +1624,20 @@
       if (currentLang === "en") ingItems = d.ingEn || [];
       else if (currentLang === "es") ingItems = (d.ingEs && d.ingEs.length) ? d.ingEs : (d.ingEn || []);
       else if (currentLang === "zh") ingItems = (d.ingCn && d.ingCn.length) ? d.ingCn : (d.ingEn || []);
-      else {
-        const len = Math.max((d.ingEn || []).length, (d.ingEs || []).length, (d.ingCn || []).length);
+      else if (currentLang === "es_en") {
+        const len = Math.max((d.ingEs || []).length, (d.ingEn || []).length);
         for (let i = 0; i < len; i++) {
           const parts = [
-            (d.ingEn || [])[i],
+            (d.ingEs || [])[i],
+            (d.ingEn || [])[i]
+          ].filter(Boolean);
+          if (parts.length) ingItems.push([...new Set(parts)].join(" / "));
+        }
+      }
+      else {
+        const len = Math.max((d.ingEs || []).length, (d.ingCn || []).length);
+        for (let i = 0; i < len; i++) {
+          const parts = [
             (d.ingEs || [])[i],
             (d.ingCn || [])[i]
           ].filter(Boolean);
@@ -1632,8 +1667,11 @@
         if (currentLang === "en" && catObj.noteEn) descParts.push(catObj.noteEn);
         else if (currentLang === "zh" && catObj.noteCn) descParts.push(catObj.noteCn);
         else if (currentLang === "es" && catObj.noteEs) descParts.push(catObj.noteEs);
-        else if (currentLang === "all" && catObj.noteCn) {
-          descParts.push([catObj.noteEn, catObj.noteEs, catObj.noteCn].filter(Boolean).join("\n"));
+        else if (currentLang === "es_en" && (catObj.noteEs || catObj.noteEn)) {
+          descParts.push([catObj.noteEs, catObj.noteEn].filter(Boolean).join("\n"));
+        }
+        else if (currentLang === "all" && (catObj.noteEs || catObj.noteCn)) {
+          descParts.push([catObj.noteEs, catObj.noteCn].filter(Boolean).join("\n"));
         }
       }
       const descEl = document.getElementById("detailDesc");
