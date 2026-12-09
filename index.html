@@ -500,13 +500,29 @@
     }
 
     .detail-info {
-      padding: 32px 30px 24px;
+      padding: 20px 30px 24px;
       height: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    .detail-lang-row {
+      display: flex;
+      align-items: center;
+      padding-right: 48px;
+      margin-bottom: -4px;
+    }
+
+    .detail-lang-row .lang-switch {
+      flex-wrap: wrap;
+    }
+
+    .detail-lang-row .lang-btn {
+      padding: 6px 10px;
+      font-size: 12px;
     }
 
     .detail-title-main {
@@ -853,6 +869,14 @@
         <button class="detail-nav-arrow detail-nav-next" id="detailNextImgBtn" aria-label="Next">›</button>
       </div>
       <div class="detail-info" id="detailInfo">
+        <div class="detail-lang-row">
+          <div class="lang-switch" id="detailLangSwitch">
+            <button class="lang-btn active" data-lang="all">EN/ES/中</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="es">Español</button>
+            <button class="lang-btn" data-lang="zh">中文</button>
+          </div>
+        </div>
         <div>
           <div class="detail-title-main" id="detailTitleMain"></div>
           <div class="detail-title-sub" id="detailTitleSub"></div>
@@ -1660,17 +1684,23 @@
       renderGrid();
     });
 
-    document.querySelectorAll("#langSwitch .lang-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll("#langSwitch .lang-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentLang = btn.dataset.lang;
-        applyUIText();
-        renderNav();
-        renderGrid();
-        if (document.getElementById("detailBackdrop").classList.contains("open")) {
-          renderDetailModal();
-        }
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-switch .lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      applyUIText();
+      renderNav();
+      renderGrid();
+      if (document.getElementById("detailBackdrop").classList.contains("open")) {
+        renderDetailModal();
+      }
+    }
+
+    document.querySelectorAll(".lang-switch .lang-btn").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        setLanguage(btn.dataset.lang);
       };
     });
 
